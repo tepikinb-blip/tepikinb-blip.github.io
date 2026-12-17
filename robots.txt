@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tepikinb-blip.github.io/sitemap.xml
