@@ -7,13 +7,16 @@
   <meta name="description" content="Музыкальная фонотека Ростова-на-Дону: песни о городе и Доне, ростовские авторы и исполнители, история музыкального Ростова.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://tepikinb-blip.github.io/">
-  <meta property="og:type" content="music.song">
-  <meta property="og:title" content="Борис Тепикин — Ростовское танго">
-  <meta property="og:description" content="Авторская песня о Ростове-на-Дону. Слушать на музыкальных площадках.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Музыка Ростова — песни о Ростове-на-Дону и ростовские исполнители">
+  <meta property="og:description" content="Песни о Ростове-на-Дону, музыкальные традиции и люди города.">
   <meta property="og:image" content="https://tepikinb-blip.github.io/graphic.png">
   <meta property="og:url" content="https://tepikinb-blip.github.io/">
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MusicRecording","name":"Ростовское танго","byArtist":{"@type":"Person","name":"Борис Тепикин","sameAs":["https://music.yandex.ru/artist/26858839","https://www.youtube.com/channel/UC8lLFgZiGfSa0w34qcM5BYA"]},"duration":"PT5M6S","datePublished":"2026-11-05","genre":"Pop","inLanguage":"ru","url":"https://tepikinb-blip.github.io/","sameAs":["https://b.sfm.click/BFTBP","https://music.amazon.it/albums/B0HQXHJ64M"],"image":"https://tepikinb-blip.github.io/graphic.png"}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Музыка Ростова","url":"https://tepikinb-blip.github.io/","inLanguage":"ru","description":"Песни о Ростове-на-Дону, музыкальные традиции и люди города."}
   </script>
   <style>
     :root{color-scheme:dark;--bg:#181112;--panel:#241819;--text:#fff3e1;--muted:#d0bdb2;--gold:#ffcc84;--edge:#594039}
@@ -47,15 +50,21 @@
     header .brand{display:flex;flex-direction:column;gap:3px;letter-spacing:normal;text-transform:none;min-width:0}
     header .brand a.brand-title{font:400 clamp(24px,3vw,34px)/1.12 Georgia,serif;color:var(--gold);text-decoration:none}
     .brand-subtitle{font:400 12px/1.45 system-ui,sans-serif;color:var(--muted)}
+    
+    .site-intro{padding-top:36px}.site-intro h1{font-size:clamp(38px,6vw,72px);line-height:1.04;margin-bottom:12px}.site-intro .lead{max-width:780px;margin-bottom:0}
+    .hero{padding-top:36px}.song-title{font:400 clamp(42px,6vw,84px)/.98 Georgia,serif;letter-spacing:-.05em;margin:0 0 24px}
+    .archive-photos,.directory-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.archive-photos{margin-top:20px;align-items:start}.archive-photos figcaption{line-height:1.55}.directory-list li{min-width:0}
+    @media(max-width:780px){.site-intro{padding-top:26px}.hero{padding-top:24px}.archive-photos,.directory-list{grid-template-columns:1fr}}
     </style>
 </head>
 <body>
-  <header><div class="brand"><a class="brand-title" href="#listen">Музыка Ростова</a><span class="brand-subtitle">Авторский музыкальный проект Бориса Тепикина</span></div><nav aria-label="Разделы сайта"><a href="#listen">Слушать</a><a href="#story">О песне</a><a href="#rostov">Ростов</a><a href="#songs">Песни о Ростове</a><a href="#music">Дискография</a></nav></header>
+  <header><div class="brand"><a class="brand-title" href="#listen">Музыка Ростова</a><span class="brand-subtitle">Авторский музыкальный проект Бориса Тепикина</span></div><nav aria-label="Разделы сайта"><a href="#listen">Слушать</a><a href="#story">О песне</a><a href="#rostov">Ростов</a><a href="#songs">Песни о Ростове</a><a href="#venues">Музыкальные места</a><a href="#ensembles">Коллективы</a><a href="#artists">Люди</a><a href="#music">Дискография</a></nav></header>
   <main>
+    <div class="site-intro"><h1>Музыка Ростова</h1><p class="lead">Песни о Ростове-на-Дону, музыкальные традиции и люди города.</p></div>
     <section class="hero" id="listen">
       <div>
         <p class="sub">Сингл · 5 ноября 2026</p>
-        <h1>Ростовское<br>танго</h1>
+        <h2 class="song-title">Ростовское<br>танго</h2>
         <p class="lead">Авторская песня Бориса Тепикина о Ростове-на-Дону.</p>
         <div class="actions"><a class="button" href="https://b.sfm.click/BFTBP">Слушать на музыкальных площадках</a><button type="button" class="button secondary" id="share">Поделиться</button></div>
         <div class="release"><span>5:06</span><span>Поп-музыка</span><span>На русском языке</span></div>
@@ -103,11 +112,25 @@
         <li><h3>«Мой Ростов»</h3><p class="credit">Тимур Камышанский и группа «МУЗ СОЮЗ»</p><a href="https://rutube.ru/video/e17c91d9a268320137a0fb0eec965cb0/">Слушать на RUTUBE</a></li>
         <li><h3>«Я с Ростова»</h3><p class="credit">Алла Пиксель</p><a href="https://161.ru/text/gorod/2019/09/18/66234037/">О песне — 161.RU</a></li>
         <li><h3>«Девчонка рыжая»</h3><p class="credit">Виктор Королёв и Яна Павлова</p><a href="https://www.youtube.com/watch?v=0TeW0F3CvQk">Слушать на YouTube</a></li>
-        <li><h3>«Левый берег Дона»</h3><p class="credit">Иван Кононов · в исполнении Михаила Шуфутинского</p><a href="https://www.youtube.com/watch?v=GLmQKgJpnUc">Слушать на YouTube</a></li>
+        <li><h3>«Левый берег Дона»</h3><p class="credit">Иван Кононов · в исполнении Михаила Шуфутинского</p><a href="https://www.youtube.com/watch?v=GLmQKgJpnUc">Слушать на YouTube</a><div class="archive-photos"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/%D0%A1%D0%A1%D0%A1%D0%A0%2C_1973%2C_%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83%2C_%D0%9B%D0%B5%D0%B2%D1%8B%D0%B9_%D0%B1%D0%B5%D1%80%D0%B5%D0%B3_%D0%94%D0%BE%D0%BD%D0%B0%2C_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0%2C_Rostov-on-Don%2C_Soviet_Union%2C_USSR.jpg/960px-%D0%A1%D0%A1%D0%A1%D0%A0%2C_1973%2C_%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83%2C_%D0%9B%D0%B5%D0%B2%D1%8B%D0%B9_%D0%B1%D0%B5%D1%80%D0%B5%D0%B3_%D0%94%D0%BE%D0%BD%D0%B0%2C_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0%2C_Rostov-on-Don%2C_Soviet_Union%2C_USSR.jpg" alt="Левый берег Дона в Ростове-на-Дону зимой 1973 года" width="960" height="532" loading="lazy" decoding="async"><figcaption>Левый берег Дона, 1973. Фото: © Vyacheslav Argenberg (Вячеслав Аргенберг), <a href="https://commons.wikimedia.org/wiki/File:%D0%A1%D0%A1%D0%A1%D0%A0%2C_1973%2C_%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83%2C_%D0%9B%D0%B5%D0%B2%D1%8B%D0%B9_%D0%B1%D0%B5%D1%80%D0%B5%D0%B3_%D0%94%D0%BE%D0%BD%D0%B0%2C_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0%2C_Rostov-on-Don%2C_Soviet_Union%2C_USSR.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Без обрезки и ретуши, уменьшенный размер.</figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/%D0%A1%D0%A1%D0%A1%D0%A0%2C_1986%2C_%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83%2C_%D0%9B%D0%B5%D0%B2%D1%8B%D0%B9_%D0%B1%D0%B5%D1%80%D0%B5%D0%B3_%D0%94%D0%BE%D0%BD%D0%B0%2C_USSR.jpg/960px-%D0%A1%D0%A1%D0%A1%D0%A0%2C_1986%2C_%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83%2C_%D0%9B%D0%B5%D0%B2%D1%8B%D0%B9_%D0%B1%D0%B5%D1%80%D0%B5%D0%B3_%D0%94%D0%BE%D0%BD%D0%B0%2C_USSR.jpg" alt="Левый берег Дона в Ростове-на-Дону в 1986 году" width="960" height="637" loading="lazy" decoding="async"><figcaption>Левый берег Дона, 1986. Фото: © Vyacheslav Argenberg (Вячеслав Аргенберг), <a href="https://commons.wikimedia.org/wiki/File:%D0%A1%D0%A1%D0%A1%D0%A0%2C_1986%2C_%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83%2C_%D0%9B%D0%B5%D0%B2%D1%8B%D0%B9_%D0%B1%D0%B5%D1%80%D0%B5%D0%B3_%D0%94%D0%BE%D0%BD%D0%B0%2C_USSR.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Без обрезки и ретуши, уменьшенный размер.</figcaption></figure></div></li>
       </ol>
       <p style="margin-top:24px">Источник пополнения фонотеки: <a href="https://161.ru/text/gorod/2019/09/18/66234037/">подборка 161.RU от 18 сентября 2019 года</a>.</p>
       <p style="margin-top:24px">Вспомнить другие музыкальные образы города можно в <a href="https://cityreporter.ru/s-lyubovyu-k-rostovu-znaete-li-vy-pesni-pro-rostov-na-donu/">музыкальном материале «Городского репортёра»</a>.</p>
     </section>
+    <section class="editorial" id="venues"><h2>Где звучит музыка Ростова</h2><ul class="music-list directory-list"><li><h3>Ростовская государственная консерватория имени С. В. Рахманинова</h3><p class="credit">Ростов-на-Дону, Будённовский проспект, 23</p><p>Высшее музыкальное образование, история с 1967 года.</p><a href="https://rostcons.ru/contacts.html">Официальный сайт</a> · <a href="https://rostcons.ru/history/about.html">История</a></li>
+<li><h3>Ростовская государственная филармония</h3><p class="credit">Ростов-на-Дону, Большая Садовая, 170</p><p>Концертная жизнь города с 1935 года.</p><a href="https://www.rostovfilarm.ru/kontakti.php">Официальный сайт</a> · <a href="https://www.culture.ru/institutes/21972/rostovskaya-gosudarstvennaya-filarmoniya">История</a></li>
+<li><h3>Ростовский государственный музыкальный театр</h3><p class="credit">Ростов-на-Дону, Большая Садовая, 134</p><p>Опера, балет и музыкальный театр.</p><a href="https://rostovopera.ru/contacts/">Официальный сайт</a></li>
+<li><h3>Ростовский колледж искусств</h3><p class="credit">Ростов-на-Дону, переулок Семашко, 132/141б</p><p>История с 1900 года.</p><a href="https://rostartcollege.ru/">Официальный сайт</a></li>
+<li><h3>Джазовая школа имени Кима Назаретова</h3><p class="credit">Ростов-на-Дону, проспект 40-летия Победы, 318/1</p><p>Профессиональное обучение детей джазу с 1995 года.</p><a href="https://rostovjazzschool.ru/">Официальный сайт</a></li></ul></section>
+<section class="editorial" id="ensembles"><h2>Музыкальные коллективы Ростова</h2><ul class="music-list directory-list"><li><h3>Ростовский академический симфонический оркестр</h3><p>Первый концерт состоялся 12 октября 1935 года.</p><a href="https://rostovfilarm.ru/art_show.php?uid=rostovskii_akademicheskii_simfonicheskii_orkestr">Подробнее</a></li>
+<li><h3>Ансамбль песни и пляски Донских казаков имени Анатолия Квасова</h3><p>Основан в 1936 году. Адрес — проспект Сельмаш, 3.</p><a href="https://www.culture.ru/collectives/25/ansambl-pesni-i-plyaski-donskikh-kazakov-im-anatoliya-kvasova">Подробнее</a> · <a href="https://www.rostovadk.ru/contacts">Справочная информация</a></li>
+<li><h3>Муниципальный джаз-оркестр имени Кима Назаретова</h3><p>Ростовская джазовая традиция.</p><a href="https://rostovjazzschool.ru/">Подробнее</a></li>
+<li><h3>«Каста»</h3><p>Рэп-группа, сформировавшаяся в Ростове в 1999 году.</p><a href="https://kasta.world/artists/">Подробнее</a></li></ul></section>
+<section class="editorial" id="artists"><h2>Имена музыкального Ростова</h2><ul class="music-list directory-list"><li><h3>Изабелла Юрьева (1899)</h3><p>Уроженка Ростова, исполнительница романсов.</p><a href="https://www.rostovmuseum.ru/historical_edu/lyudi-zemli-donskoy/?ELEMENT_ID=13725">Подробнее</a></li>
+<li><h3>Ирина Аллегрова (1952)</h3><p>Родилась в Ростове, народная артистка России.</p><a href="https://www.rbc.ru/person/645cbd539a794706e12aadfa">Подробнее</a></li>
+<li><h3>Юрий Башмет (1953)</h3><p>Уроженец Ростова, альтист и дирижёр.</p><a href="https://www.mosconsv.ru/ru/person/9138">Подробнее</a></li>
+<li><h3>Баста (1980)</h3><p>Ростовский рэп-исполнитель.</p><a href="https://www.rbc.ru/person/64d36ceb9a7947d7853ee8a5">Подробнее</a></li>
+<li><h3>Семья Гнесиных</h3><p>Музыкальные педагоги, чья история связана с Ростовом и развитием музыкального образования России.</p><a href="https://www.gnesin.ru/istoriya/podrobno">Подробнее</a> · <a href="https://www.rostovmuseum.ru/calendar/detail/?ID=5362">Справочная информация</a></li></ul></section>
     <section class="more" id="music"><h2>Другие песни Бориса Тепикина</h2><p>Откройте другие композиции артиста на музыкальных площадках.</p><ul class="track-list"><li><a href="https://music.yandex.ru/search?text=%D0%91%D0%BE%D1%80%D0%B8%D1%81%20%D0%A2%D0%B5%D0%BF%D0%B8%D0%BA%D0%B8%D0%BD%20%D0%9C%D0%B5%D1%82%D1%80%20%D1%82%D0%B8%D1%88%D0%B8%D0%BD%D1%8B">Метр тишины <span aria-hidden="true">↗</span></a></li><li><a href="https://music.yandex.ru/search?text=%D0%91%D0%BE%D1%80%D0%B8%D1%81%20%D0%A2%D0%B5%D0%BF%D0%B8%D0%BA%D0%B8%D0%BD%20%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%BE%D0%B6%D0%B4%D1%8C">Осенний дождь <span aria-hidden="true">↗</span></a></li><li><a href="https://music.yandex.ru/search?text=%D0%91%D0%BE%D1%80%D0%B8%D1%81%20%D0%A2%D0%B5%D0%BF%D0%B8%D0%BA%D0%B8%D0%BD%20%D0%9A%D0%B0%D1%80%D1%82%D0%B0%20%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8">Карта жизни <span aria-hidden="true">↗</span></a></li><li><a href="https://music.yandex.ru/search?text=%D0%91%D0%BE%D1%80%D0%B8%D1%81%20%D0%A2%D0%B5%D0%BF%D0%B8%D0%BA%D0%B8%D0%BD%20%D0%9F%D0%BB%D0%B5%D0%BD%D0%BA%D0%B0">Пленка <span aria-hidden="true">↗</span></a></li></ul><div class="links"><a href="https://music.yandex.ru/artist/26858839">Яндекс Музыка</a><a href="https://www.youtube.com/channel/UC8lLFgZiGfSa0w34qcM5BYA">Канал артиста на YouTube</a></div></section>
   </main>
   <footer>Музыка Ростова · Борис Тепикин · 2026</footer>
