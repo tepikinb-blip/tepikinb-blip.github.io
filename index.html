@@ -73,9 +73,14 @@
 @media(max-width:980px){.donHero header{flex-direction:column;align-items:flex-start;height:auto;gap:12px;padding-block:16px}.donHero header nav{justify-content:flex-start;gap:8px 14px}.donHero header nav a{font-size:13px}}@media(max-width:780px){.donHero .donCopy h1{font-size:clamp(52px,14vw,89px)}.donHero .donCopy{max-width:100%}.donHero .controls{bottom:-42px}.donHero .controls button{font-size:13px}.donHero .donActions{flex-wrap:wrap}}
 </style>
 <script defer src="don-live.js?v=8cf416a"></script>
+<style>
+.donHero #tango-audio{background:#e8ae78;color:#121820;font-weight:650;white-space:nowrap}
+.donHero #tango-audio[aria-pressed=true]{background:#f9d5a9}
+@media(max-width:780px){.donHero .controls{gap:4px;width:90vw;justify-content:center;flex-wrap:wrap}.donHero .controls button{font-size:clamp(11px,3vw,13px);padding:10px 7px;min-height:40px}}
+</style>
 </head>
 <body>
-<section class="donHero"><div class="city" aria-hidden="true"></div><div class="session"><video muted playsinline loop preload="metadata" aria-hidden="true"></video></div><header class="header frame"><a href="#home" class="donBrand"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Музыка Ростова</a><nav class="nav" aria-label="Разделы сайта"><a href="./" aria-current="page">Главная</a><a href="afisha.html">Афиша</a><a href="pesni-o-rostove.html">Фонотека</a><a href="spravochnik.html">Музыкальный справочник</a><a href="muzykalnaya-istoriya.html">История</a><a href="./#listen">Борис Тепикин</a></nav></header><div class="frame donHero-inner" id="home"><div class="donCopy"><p class="eyebrow">Авторский музыкальный проект Бориса Тепикина</p><h1><span>Музыка </span><span>Ростова</span></h1><p class="tagline">Город, который звучит</p><p class="desc">Песни о Доне, концерты и музыкальные места — от городской истории до новых голосов.</p><div class="donActions"><a class="cta" href="afisha.html">Открыть афишу <span>→</span></a><a class="playlink" href="#listen">▷ Слушать музыку</a></div></div><div class="disc-stage" id="stage" role="group" aria-label="Интерактивная трёхмерная виниловая пластинка"><div class="fallback-disc" aria-hidden="true"></div><canvas id="record" aria-hidden="true"></canvas><div class="controls"><button id="mode" type="button" aria-pressed="true">Только город</button><span id="hint">Наклоняйте пластинку движением курсора</span><button id="rotate" type="button" aria-pressed="false" aria-label="Остановить вращение">Ⅱ Пауза</button></div></div></div><span class="visualnote">Демонстрационная концепция · художественный образ Дона</span></section>
+<section class="donHero"><div class="city" aria-hidden="true"></div><div class="session"><video muted playsinline loop preload="metadata" aria-hidden="true"></video></div><header class="header frame"><a href="#home" class="donBrand"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Музыка Ростова</a><nav class="nav" aria-label="Разделы сайта"><a href="./" aria-current="page">Главная</a><a href="afisha.html">Афиша</a><a href="pesni-o-rostove.html">Фонотека</a><a href="spravochnik.html">Музыкальный справочник</a><a href="muzykalnaya-istoriya.html">История</a><a href="./#listen">Борис Тепикин</a></nav></header><div class="frame donHero-inner" id="home"><div class="donCopy"><p class="eyebrow">Авторский музыкальный проект Бориса Тепикина</p><h1><span>Музыка </span><span>Ростова</span></h1><p class="tagline">Город, который звучит</p><p class="desc">Песни о Доне, концерты и музыкальные места — от городской истории до новых голосов.</p><div class="donActions"><a class="cta" href="afisha.html">Открыть афишу <span>→</span></a><a class="playlink" href="#listen">▷ Слушать музыку</a></div></div><div class="disc-stage" id="stage" role="group" aria-label="Интерактивная трёхмерная виниловая пластинка"><div class="fallback-disc" aria-hidden="true"></div><canvas id="record" aria-hidden="true"></canvas><div class="controls"><button type="button" id="tango-audio" aria-pressed="false" title="Борис Тепикин — Ростовское танго">Включить звук</button><button id="mode" type="button" aria-pressed="true">Только город</button><span id="hint">Наклоняйте пластинку движением курсора</span><button id="rotate" type="button" aria-pressed="false" aria-label="Остановить вращение">Ⅱ Пауза</button></div></div></div><span class="visualnote">Демонстрационная концепция · художественный образ Дона</span></section>
 <main>
     <div class="site-intro"><p class="lead">Музыкальная жизнь Ростова-на-Дону: афиша, песни о городе, справочник заведений и история музыки.</p></div>
     <section class="portal-nav" aria-labelledby="portal-nav-title"><h2 id="portal-nav-title">Откройте музыкальный Ростов</h2><div class="portal-grid"><a class="portal-card" href="afisha.html"><strong>Афиша</strong><span>Ближайшие концерты и музыкальные спектакли.</span></a><a class="portal-card" href="pesni-o-rostove.html"><strong>Фонотека</strong><span>Песни о Ростове-на-Дону и Доне.</span></a><a class="portal-card" href="spravochnik.html"><strong>Музыкальный справочник</strong><span>Вокал, музыкальные школы, караоке, звукозапись, репетиции и магазины.</span></a><a class="portal-card" href="muzykalnaya-istoriya.html"><strong>История</strong><span>История, учреждения, коллективы и известные музыканты Ростова.</span></a><a class="portal-card" href="./#listen"><strong>Борис Тепикин</strong><span>Авторские песни, клипы и дискография.</span></a></div></section>
@@ -121,4 +126,29 @@
     document.querySelector('#share').addEventListener('click',async e=>{try{if(navigator.share){await navigator.share({title:document.title,url:location.href});return}await navigator.clipboard.writeText(location.href);e.target.textContent='Ссылка скопирована'}catch(err){if(err.name!=='AbortError')window.prompt('Скопируйте ссылку',location.href)}})
   </script>
 <div id="music-analytics-notice" hidden role="region" aria-label="Настройки аналитики" style="position:fixed;bottom:12px;left:12px;right:12px;max-width:760px;margin:auto;z-index:1000;padding:16px;background:#241819;color:#fff3e1;border:1px solid #ffcc84;border-radius:8px;box-shadow:0 6px 24px #0008;font:15px/1.5 system-ui,sans-serif"><p style="margin:0 0 12px">С вашего согласия сайт использует Яндекс Метрику для статистики посещений и переходов (cookie, технические сведения о браузере и посещённых страницах). Вебвизор выключен. Без согласия счётчик не загружается. <a style="color:#ffcc84;text-decoration:underline" href="https://yandex.ru/legal/confidential/">Политика Яндекса</a>.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" id="music-analytics-yes" style="background:#ffcc84;color:#281511;border:1px solid #ffcc84;border-radius:4px;padding:8px 14px;cursor:pointer;font:inherit">Разрешить аналитику</button><button type="button" id="music-analytics-no" style="background:#241819;color:#fff3e1;border:1px solid #ffcc84;border-radius:4px;padding:8px 14px;cursor:pointer;font:inherit">Отказаться</button></div></div><script src="analytics-consent.js" defer></script>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+ const sound=document.getElementById('tango-audio'), rotation=document.getElementById('rotate'), song=new Audio();
+ song.preload='none';
+ let resume=false;
+ function label(){
+   sound.setAttribute('aria-pressed',String(!song.paused));
+   sound.textContent=song.paused?(song.currentTime>0&&!song.ended?'Продолжить':'Включить звук'):'Выключить звук';
+ }
+ function start(){
+   if(!song.getAttribute('src'))song.src='rostov-tango.m4a';
+   song.play().catch(err=>{if(err.name!=='AbortError'){label();sound.textContent='Повторить запуск'}});
+ }
+ sound.onclick=()=>{
+   resume=false;
+   if(song.paused)start();else song.pause();
+ };
+ rotation.addEventListener('click',()=>{
+   if(rotation.getAttribute('aria-pressed')==='true'){resume=!song.paused;song.pause()}
+   else if(resume){resume=false;start()}
+ });
+ for(const evt of ['playing','pause','ended'])song.addEventListener(evt,label);
+ window.addEventListener('pagehide',()=>{resume=false;song.pause()});
+});
+</script>
 </body></html>
