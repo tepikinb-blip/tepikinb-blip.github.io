@@ -2,10 +2,35 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a131c;color:#f9f3e8;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}main,header,footer{width:min(1050px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header,footer{padding:21px 0;border-bottom:1px solid #ffffff24;font-size:14px}a{color:#f5bc85;text-underline-offset:4px}header a{text-decoration:none}header strong{font-size:20px;color:#fff4e3}i{color:#ffb36b;font-style:normal}h1,h2,p{margin:0}h1{font-size:clamp(32px,5.4vw,62px);letter-spacing:-.05em;line-height:1.04;margin:30px 0 12px}h2{font-size:22px;letter-spacing:-.035em}p,small,footer{color:#bbc9d4}small{font-size:13px}button,select{font:inherit;color:inherit;background:#182b3a;border:1px solid #ffffff30;border-radius:12px;padding:11px 15px;cursor:pointer}button:disabled,select:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #88dfca}button:hover{border-color:#f4ad70}.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;margin:22px 0}.box{background:#101f2c;border:1px solid #ffffff1a;border-radius:22px;padding:clamp(16px,2.4vw,27px);min-width:0}.tabs,.buttons{display:flex;gap:8px}.tabs{background:#091521;padding:4px;border-radius:14px}.tabs button{flex:1;background:transparent;border:0;padding:9px 3px;color:#b1bfcb;font-size:15px}.tabs button[aria-pressed=true]{background:#2b4154;color:#fff}.row{margin-top:16px}select{font-size:16px;padding:5px 8px;height:42px;min-width:158px}.keys{position:relative;display:flex;margin:14px 0;gap:3px}.keys button{width:12.5%;padding:0 0 7px;border-radius:5px 5px 8px 8px;background:linear-gradient(#b3b1ab,#fff8eb 32%);color:#29333b;display:flex;align-items:end;justify-content:center;height:98px;font-size:14px;box-shadow:inset 0 -4px #0002}.keys .black{background:linear-gradient(90deg,#0a1018,#304151,#0a1018);width:7.8%;height:57%;position:absolute;top:0;transform:translateX(-50%);box-shadow:0 4px 5px #0006}.keys button[aria-pressed=true],.primary{background:#ffb879;color:#241609;font-weight:700}.meter{background:radial-gradient(ellipse at 50% 110%,#24434a,transparent 70%),#091521;border-radius:16px;padding:16px 18px;text-align:center}.note{font-weight:680;letter-spacing:-.05em;font-size:36px;line-height:1.2}.scale{margin:22px 0 7px;height:16px;background:repeating-linear-gradient(90deg,#bfced055 0 1px,transparent 1px 5%),linear-gradient(90deg,#ffffff10 37.5%,#60dbb678 37.5% 62.5%,#ffffff10 62.5%);position:relative;border-radius:3px}.scale:before{content:"";position:absolute;left:50%;height:100%;width:2px;background:#a5ffe0}.scale span{position:absolute;height:30px;width:5px;top:-7px;transform:translateX(-50%);background:#ffb879;border-radius:6px;transition:left .08s}.labels{display:flex;justify-content:space-between;font-size:12px;color:#bbc9d4}#feedback{font-size:18px;margin-top:10px;color:#98f0d7;font-weight:600}.buttons{margin:14px 0}.buttons button{flex:1;padding:13px 6px;font-size:15px}#msg{min-height:44px;font-size:15px}aside p,details p{font-size:15px;margin-top:10px}hr{border:none;border-top:1px solid #ffffff21;margin:20px 0}details{margin-top:15px}summary{cursor:pointer;color:#ffbe87}#history div{padding:12px 0;border-bottom:1px solid #ffffff1c;font-size:14px}#history b{display:block;color:#a6e9d7}#series{font-weight:600;color:#ffbd86;margin:7px 0}footer{margin-top:20px;border-top:1px solid #ffffff22;border-bottom:0}#clear{font-size:13px;padding:7px 10px}#reset{font-size:13px;padding:5px 10px}#demo{width:100%;margin-top:10px;font-size:14px}
 @media(max-width:760px){.grid{grid-template-columns:1fr;margin-top:14px}header{padding:13px 0}header strong{font-size:17px}h1{margin-top:19px}main>p{font-size:14px}.keys button{height:81px;font-size:12px}.meter{padding:12px}.note{font-size:30px}.buttons button{font-size:14px}.row{margin-top:11px}.box{padding:14px}.tabs button{font-size:14px}.keys{margin:11px 0}}
-.row div:focus-within{outline:2px solid #88dfca;border-radius:12px}</style></head><body>
+.row div:focus-within{outline:2px solid #88dfca;border-radius:12px} 
+#studio,#cabinet{scroll-margin-top:12px}
+#cabinet{background:linear-gradient(125deg,#162d39,#101e2b 65%);margin-bottom:18px}
+#cabinet p{font-size:15px;margin:6px 0 12px}
+#cabinet h2{font-size:30px}
+#cabinet h3{margin:0 0 6px;font-size:18px}
+#cabinet .grid{grid-template-columns:1fr 1fr;margin:18px 0 0}
+#cabinet article{padding:18px;background:#081621aa;border-radius:16px;min-width:0}
+#cabinet button{font-size:14px}
+#cabinet strong,.mint{color:#93ebd3}
+#cabinet .row{margin-top:0}
+#chart{display:flex;gap:4px;margin:16px 0 10px}
+#chart div{flex:1;min-width:0;text-align:center;color:#c3d4df;font-size:12px}
+#chart span{background:#ffffff0b;height:78px;border-radius:5px;display:flex;align-items:end;margin:5px auto;width:70%}
+#chart i{width:100%;border-radius:5px;background:linear-gradient(#99efd5,#387e81)}
+#chart div:last-child{color:#ffbf88}
+#badges{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#badges span{font-size:13px;border-radius:18px;padding:5px 10px;border:1px solid #ffffff2a;color:#aab8c5}
+#badges .won{color:#ffcb98;border-color:#ffc18566;background:#ffb87910}
+.quick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;font-size:14px}
+.quick a{padding:8px 13px;border-radius:22px;border:1px solid #ffbb7844;text-decoration:none;background:#ffc6790c}
+#cabinet .actions{display:flex;gap:7px;flex-wrap:wrap}
+#cabinet .actions button{flex:1}
+@media(max-width:760px){#cabinet .grid{grid-template-columns:1fr;gap:10px}#cabinet article{padding:13px}.quick{gap:7px}.quick a{padding:8px 10px}#chart div{font-size:11px}}
+</style></head><body>
 <header><a href="./"><strong><i>♫</i> Музыка Ростова</strong></a><a href="shkoly-vokala.html">Школы вокала ↗</a></header>
 <main><h1>Попробуй свой голос</h1><p>Выбери удобную ноту. Послушай её до конца и спой на «а» в течение секунды.</p>
-<div class="grid"><section class="box"><div class="tabs"><button id="solo" aria-pressed="true">Одна нота</button><button id="five" aria-pressed="false">Пять нот</button></div>
+<nav class="quick"><a href="#cabinet">Мой кабинет ↓</a><a href="#practice" id="shortcut">Упражнение дня</a></nav>
+<div class="grid"><section class="box" id="studio"><div class="tabs"><button id="solo" aria-pressed="true">Одна нота</button><button id="five" aria-pressed="false">Пять нот</button></div>
 <div class="row"><label for="oct">Октава</label><div style="position:relative"><span id="olabel" style="display:block;padding:9px 14px;border:1px solid #ffffff44;border-radius:12px" aria-hidden="true"></span><select style="position:absolute;inset:0;width:100%;min-width:0;height:100%;opacity:0" id="oct"><option value="36">Большая · C2</option><option value="48" selected>Малая · C3</option><option value="60">Первая · C4</option><option value="72">Вторая · C5</option></select></div></div>
 <div id="series" hidden></div><div class="keys" id="keys"></div>
 <div class="meter"><small>Нота для повтора</small><div class="note" id="target"></div><small id="freq"></small><div class="scale"><span id="pin" hidden></span></div><div class="labels"><span>−100 · ниже</span><span>точно</span><span>выше · +100</span></div><div id="feedback">Жду твою ноту</div><small id="heard">Допуск ±25 центов</small></div>
@@ -15,7 +40,16 @@
 <details><summary>Как считается результат?</summary><p>100 центов — один полутон. После устойчивого звука тренажёр показывает медианное отклонение от заданной высоты. Попадание в пределах 25 центов — условие этого упражнения. Шум, аккомпанемент и обертоны могут влиять на оценку.</p></details>
 <details><summary>Если микрофон не работает</summary><p>Открой страницу в Safari или Chrome, разреши микрофон для этого сайта. Проверь, что другие приложения его не используют. Пой один, без фонограммы.</p></details>
 <button id="demo">Проверить шкалу без микрофона</button>
-<hr><h2>Мой дневник</h2><p id="compare"></p><div id="history"></div><details><summary>Управление историей</summary><p>Сохраняются последние 100 попыток. Для сравнения повтори ту же ноту через неделю.</p><button id="clear">Очистить дневник</button></details></aside></div>
+<hr><a href="#cabinet">Моя точность и диапазон ↓</a><h2>Мой дневник</h2><p id="compare"></p><div id="history"></div><details><summary>Управление историей</summary><p>Сохраняются последние 100 попыток. Для сравнения повтори ту же ноту через неделю.</p><button id="clear">Очистить дневник</button></details></aside></div>
+<section class="box" id="cabinet">
+<div class="row"><h2>Мой кабинет</h2><a href="#studio">К клавишам ↑</a></div>
+<p>Упражнение дня, точность за неделю, освоенные ноты и достижения. Без регистрации. Результаты хранятся только в этом браузере.</p>
+<div class="grid">
+<article id="practice"><h3>Упражнение дня</h3><strong id="plan"></strong><p id="guide"></p><button class="primary" id="daily">Начать упражнение</button><p id="progress"></p><small>Для смены тональности сначала выбери удобную клавишу в режиме «Одна нота».</small></article>
+<article><h3>Точность за неделю</h3><strong id="week"></strong><div id="chart"></div><small>Доля попаданий в пределах ±25 центов по дням. Прочерк — нет попыток. Учитываются последние 100 попыток.</small></article>
+<article><h3>Мой диапазон</h3><strong id="spanNotes"></strong><p id="rangeHelp"></p><div class="actions"><button id="down">На полтона ↓</button><button id="up">На полтона ↑</button></div><p>Начни с удобной ноты. Каждая кнопка сдвигает цель на полтона и даёт её послушать. Если петь неудобно, остановись.</p><small>Учитываем ноты с двумя точными попаданиями. Крайние ноты показывают границы освоенного в тренажёре, а не пределы голоса.</small></article>
+<article><h3>Мои достижения</h3><strong id="level"></strong><div id="badges"></div><small>Уровни за 1, 3 и 7 освоенных нот в последних 100 попытках. Золотым отмечены выполненные условия.</small><hr><h3>Что попробовать дальше</h3><p id="tip"></p><button id="repeat">Повторить ноту</button></article>
+</div></section>
 <section class="box"><h2>От ноты к песне</h2><p>Выбери одну короткую фразу. Сначала пропой мелодию на гласной, потом верни слова. Получилось сохранить высоту первой ноты?</p><div class="row"><a href="./#listen">Послушать «Ростовское танго»</a><a href="pesni-o-rostove.html">Песни о Ростове →</a></div></section>
 </main><footer><span>Музыка Ростова · Борис Тепикин</span><a href="./">На главную</a></footer>
 <script>
@@ -28,11 +62,12 @@ function pitch(buf,rate){
  if(t>lo+1&&d[t-1]<.16&&d[t-1]<=d[t]&&d[t-1]<d[t-2]){let a=d[t-2],b=d[t-1],c=d[t];return sr/(t-1+.5*(a-c)/(a-2*b+c||1))}}
  return 0
 }
-const $=id=>document.getElementById(id),names='До До♯ Ре Ре♯ Ми Фа Фа♯ Соль Соль♯ Ля Ля♯ Си'.split(' '),letters='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' '),hz=m=>440*2**((m-69)/12),nameOf=m=>names[m%12]+' · '+letters[m%12]+(Math.floor(m/12)-1),seq=[0,2,4,2,0],key='rostov.voice.v1';
-let note=55,ctx,stream,source,analyser,run=0,busy=false,series=false,index=0,scores=[],historyList=[],canStore=true,quiet=0,advance=false,demo=0;
+const $=id=>document.getElementById(id),names='До До♯ Ре Ре♯ Ми Фа Фа♯ Соль Соль♯ Ля Ля♯ Си'.split(' '),letters='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' '),hz=m=>440*2**((m-69)/12),nameOf=m=>names[m%12]+' · '+letters[m%12]+(Math.floor(m/12)-1),normal=[0,2,4,2,0],key='rostov.voice.v1';
+let seq=normal, dailyKey="",root=48;let note=55,ctx,stream,source,analyser,run=0,busy=false,series=false,index=0,scores=[],historyList=[],canStore=true,quiet=0,advance=false,demo=0;
 try{historyList=JSON.parse(localStorage.getItem(key)||'[]').filter(a=>a&&Number.isFinite(a.d)&&Number.isFinite(a.at)&&Number.isInteger(a.n)).slice(0,100)}catch{historyList=[];canStore=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(historyList))}catch{canStore=false}}
 function diary(){
+ dashboard();
  const list=$('history');list.replaceChildren();let last=historyList[0],prior=last&&historyList.find(e=>e.n===last.n&&e.at<=last.at-604800000);
  $('compare').textContent=(!canStore?'Память браузера недоступна. ':'')+(!last?'Здесь появится первая попытка.':prior?'Та же нота неделю назад или раньше — '+Math.abs(prior.d)+' ц. от цели. Сейчас — '+Math.abs(last.d)+' ц.':'Попаданий за последние 7 дней — '+historyList.filter(e=>Date.now()-e.at<604800000&&Math.abs(e.d)<=25).length+' из '+historyList.filter(e=>Date.now()-e.at<604800000).length);
  for(const e of historyList.slice(0,6)){let div=document.createElement('div'),b=document.createElement('b');b.textContent=nameOf(e.n)+'   '+sign(e.d)+' ц.';div.append(b,new Date(e.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));list.append(div)}
@@ -40,23 +75,23 @@ function diary(){
 function sign(x){return (x>0?'+':'')+Math.round(x)}
 function show(d,f){$('pin').hidden=false;$('pin').style.left=Math.min(100,Math.max(0,50+d/2))+'%';$('feedback').textContent=Math.abs(d)<=25?'В точку':d<0?'Спой чуть выше':'Спой чуть ниже';if(Math.abs(d)>1100)$('feedback').textContent='Проверь октаву';$('heard').textContent=nameOf(Math.round(69+12*Math.log2(f/440)))+' · '+f.toFixed(1)+' Гц · '+sign(d)+' ц.'}
 function clearMeter(){$('pin').hidden=true;$('feedback').textContent='Жду твою ноту';$('heard').textContent='Допуск ±25 центов'}
-function paint(){ $("olabel").textContent=$("oct").selectedOptions[0].textContent+" ▾";
- clearTimeout(demo);clearMeter();$('target').textContent=nameOf(note);$('freq').textContent=hz(note).toFixed(1)+' Гц';$('series').hidden=$('reset').hidden=!series;$('series').textContent='Нота '+(index+1)+' из 5 · До — Ре — Ми — Ре — До';$('solo').setAttribute('aria-pressed',!series);$('five').setAttribute('aria-pressed',series);$('keys').replaceChildren();
+function paint(){updatePlan();$('down').disabled=note<=36;$('up').disabled=note>=84; $("olabel").textContent=$("oct").selectedOptions[0].textContent+" ▾";
+ clearTimeout(demo);clearMeter();$('target').textContent=nameOf(note);$('freq').textContent=hz(note).toFixed(1)+' Гц';$('series').hidden=$('reset').hidden=!series;$('series').textContent='Нота '+(index+1)+' из 5 · '+seq.map(x=>nameOf(root+x).split(' · ')[0]).join(' — ');$('solo').setAttribute('aria-pressed',!series);$('five').setAttribute('aria-pressed',series);$('keys').replaceChildren();
  let w=0;for(let j=0;j<=12;j++){let m=+$('oct').value+j,b=document.createElement('button');if([1,3,6,8,10].includes(j)){b.className='black';b.style.left=w*12.5+'%'}else{w++;b.textContent=names[j%12]}b.setAttribute('aria-label',nameOf(m));b.setAttribute('aria-pressed',m===note);b.disabled=series&&m!==note;b.onclick=()=>{note=m;paint();tone()};$('keys').append(b)}
 }
 function audio(){if(!ctx||ctx.state==='closed')ctx=new (window.AudioContext||window.webkitAudioContext)();return ctx.resume()}
 async function tone(){if(busy)return;clearTimeout(demo);try{await audio();let t=ctx.currentTime;quiet=performance.now()+1450;for(let k=1;k<=4;k++){let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz(note)*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.17/k**2,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+1.15);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.2)}$('msg').textContent='Дождись тишины, включи микрофон и спой на «а».'}catch{$('msg').textContent='Не удалось включить звук. Попробуй открыть страницу в Safari или Chrome.'}}
-function lock(on){busy=on;for(let el of document.querySelectorAll('#keys button,#listen,#oct,#solo,#five,#reset,#demo,#clear'))el.disabled=on||(series&&el.parentElement===$('keys')&&el.getAttribute('aria-pressed')!=='true');$('sing').textContent=on?'Остановить':'Включить микрофон'}
-function stop(){run++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(source)source.disconnect();source=null;lock(false)}
-function reset(v){lock(false);series=v;index=0;scores=[];advance=false;note=+$('oct').value+(v?0:7);paint();$('msg').textContent='Нажми «Слушать», потом включи микрофон.'}
+function lock(on){busy=on;for(let el of document.querySelectorAll('#keys button,#listen,#oct,#solo,#five,#reset,#demo,#clear,#cabinet button'))el.disabled=on||(series&&el.parentElement===$('keys')&&el.getAttribute('aria-pressed')!=='true');$('sing').textContent=on?'Остановить':'Включить микрофон'}
+function stop(){run++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(source)source.disconnect();source=null;lock(false);$('down').disabled=note<=36;$('up').disabled=note>=84}
+function reset(v){seq=normal;dailyKey='';root=+$('oct').value;lock(false);series=v;index=0;scores=[];advance=false;note=+$('oct').value+(v?0:7);paint();$('msg').textContent='Нажми «Слушать», потом включи микрофон.'}
 function finish(d){
- stop();d=Math.round(d);show(d,hz(note)*2**(d/1200));historyList.unshift({at:Date.now(),n:note,d});historyList=historyList.slice(0,100);save();diary();
+ stop();d=Math.round(d);show(d,hz(note)*2**(d/1200));historyList.unshift({at:Date.now(),n:note,d,...(dailyKey?{day:dailyKey,step:index}:{})});historyList=historyList.slice(0,100);save();diary();
  $('msg').textContent='Микрофон выключен. Повтори попытку или выбери другую ноту.';
  if(series){scores.push(d);advance=true;$('sing').textContent=index===4?'Ещё серия':'Следующая нота';$('msg').textContent=index===4?'Серия завершена. Попаданий — '+scores.filter(x=>Math.abs(x)<=25).length+' из 5.':'Микрофон выключен. Перейди к следующей ноте.'}
 }
 async function sing(){
  if(busy){stop();$('msg').textContent='Микрофон выключен.';return}
- if(advance){if(index===4)reset(true);else{advance=false;index++;note=+$('oct').value+seq[index];paint()}lock(false);tone();return}
+ if(advance){if(index===4){index=0;scores=[];advance=false;note=root;syncOct()}else{advance=false;index++;note=root+seq[index];syncOct()}lock(false);paint();tone();return}
  clearTimeout(demo);clearMeter();if(!navigator.mediaDevices?.getUserMedia){$('msg').textContent='Открой эту страницу по HTTPS в Safari или Chrome, чтобы включить микрофон.';return}
  let id=++run;lock(true);$('msg').textContent='Разреши доступ к микрофону.';
  try{await audio();if(run!==id)return;let s=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:false}});if(run!==id){s.getTracks().forEach(t=>t.stop());return}stream=s;await ctx.resume();if(id!==run)return;
@@ -70,8 +105,64 @@ async function sing(){
  tick()
  }catch(e){if(run===id){stop();$('msg').textContent=e.name==='NotAllowedError'?'Микрофон заблокирован. Разреши его в настройках сайта.':'Микрофон недоступен. Проверь подключение и повтори попытку.'}}
 }
-$('solo').onclick=()=>reset(false);$('five').onclick=$('reset').onclick=()=>reset(true);$('oct').onchange=()=>reset(series);$('listen').onclick=tone;$('sing').onclick=sing;
-$('clear').onclick=()=>{if(confirm('Удалить все результаты на этом устройстве?')){historyList=[];save();diary()}};
+$('solo').onclick=()=>reset(false);$('five').onclick=()=>reset(true);$('reset').onclick=()=>dailyKey?$('daily').click():reset(true);$('oct').onchange=()=>reset(series);$('listen').onclick=tone;$('sing').onclick=sing;
+$('clear').onclick=()=>{if(confirm('Удалить все результаты на этом устройстве?')){reset(false);historyList=[];save();diary()}};
 $('demo').onclick=()=>{clearTimeout(demo);let a=[-65,-36,-12,0,45,28,5];function next(){let d=a.shift();show(d,hz(note)*2**(d/1200));$('msg').textContent='Пример движения шкалы. В дневник не записывается.';if(a.length)demo=setTimeout(next,520);else demo=setTimeout(()=>{clearMeter();$('msg').textContent='Пример завершён.'},1400)}next()};
-function leave(){if(busy){stop();$('msg').textContent='Микрофон выключен.'}}window.addEventListener('pagehide',leave);document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});paint();diary()
+const dayId=t=>new Date(t).toDateString(),hit=e=>Math.abs(e.d)<=25;
+const plans=[
+ ['На одном дыхании',[0,0,0,0,0],'Каждый раз начинай звук мягко. Между попытками спокойно вдохни.'],
+ ['Три ступени',[0,2,4,2,0],'Спой на «ма». На обратном пути попробуй вернуться точно к первому звуку.'],
+ ['Малый шаг',[0,1,0,1,0],'Чередуй две соседние клавиши на «и». Попробуй попадать сразу, без скольжения.'],
+ ['Через ступень',[0,4,2,4,0],'Перед второй нотой мысленно услышь её, затем проверь на слух.'],
+ ['Повтор и шаг',[0,0,2,2,0],'Первую ноту пой на «у», повтори на «а». Сохрани высоту при смене гласной.'],
+ ['Кварта',[0,5,4,2,0],'Послушай скачок вверх и мягко вернись по ступеням.'],
+ ['Возврат к опоре',[0,2,0,4,0],'Пой на «но». Запомни первую ноту и сравни с ней третью и пятую.']
+];
+function planNow(){return plans[new Date().getDay()]}
+function base(){return Math.min(series?root:note,84-Math.max(...planNow()[1]))}
+function updatePlan(){
+ const [title,pattern,guide]=planNow(),r=base();
+ $('plan').textContent=title+' · '+pattern.map(x=>letters[(r+x)%12]+(Math.floor((r+x)/12)-1)).join(' ');
+ $('guide').textContent=guide;
+ let rows=historyList.filter(e=>e.day===dayId(Date.now())&&dayId(e.at)===e.day);
+ let done=rows.some(e=>e.step===4);
+ $('progress').textContent=done?'✓ Сегодня упражнение выполнено':rows.length?'Последняя попытка сегодня · '+(rows[0].step+1)+' из 5':'Сегодня ещё не начинали';
+ $('daily').textContent=done?'Ещё раз':dailyKey?'Начать заново':'Начать упражнение';
+}
+function syncOct(){$('oct').value=String(Math.min(72,12*Math.floor(note/12)))}
+function openStudio(){paint();$('studio').scrollIntoView({block:'start'});tone()}
+function single(m){if(busy)return;reset(false);note=Math.max(36,Math.min(84,m));syncOct();openStudio()}
+$('daily').onclick=()=>{if(busy)return;let r=base();reset(true);root=note=r;seq=planNow()[1];dailyKey=dayId(Date.now());syncOct();openStudio()};
+$('up').onclick=()=>single(note+1);$('down').onclick=()=>single(note-1);
+$('repeat').onclick=()=>single(historyList[0]?.n??note);
+function dashboard(){
+ updatePlan();
+ const days=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()+i-6);return d});
+ const chart=$('chart');chart.replaceChildren();let total=0,ok=0,active=0;
+ for(const d of days){
+ let a=historyList.filter(e=>dayId(e.at)===dayId(d)),k=a.filter(hit).length,p=a.length?Math.round(100*k/a.length):0;
+ total+=a.length;ok+=k;if(a.length)active++;
+ let col=document.createElement('div'),bar=document.createElement('span'),fill=document.createElement('i');
+ fill.style.height=p+'%';bar.append(fill);col.append(a.length?p+'%':'—',bar,d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'}));col.title=k+' из '+a.length;chart.append(col)
+ }
+ $('week').textContent=total?Math.round(ok*100/total)+'% · '+ok+' из '+total+' · дней с практикой — '+active:'График появится после первой попытки';
+ const counts=new Map();for(let e of historyList.filter(hit))counts.set(e.n,(counts.get(e.n)||0)+1);
+ let learned=[...counts.keys()].filter(m=>counts.get(m)>=2).sort((a,b)=>a-b),n=learned.length;
+ $('spanNotes').textContent=n>1?nameOf(learned[0])+' — '+nameOf(learned[n-1]):n?nameOf(learned[0]):'Пока нет освоенных нот';
+ $('rangeHelp').textContent=n?'Освоено — '+n+'. '+learned.map(m=>nameOf(m).split(' · ')[1]).join(', '):counts.size?'Повтори точное попадание на '+nameOf([...counts.keys()][0])+'.':'Спой выбранную ноту дважды в зелёной зоне.';
+ $('level').textContent=n>=7?'Уровень 3 · Семь нот':n>=3?'Уровень 2 · Три ноты':n?'Уровень 1 · Первая опора':'Старт · Освой первую ноту';
+ $('badges').replaceChildren();
+ for(const [label,won] of [['Первое попадание',counts.size>0],['Пять подряд',historyList.some((_,i)=>i>=4&&historyList.slice(i-4,i+1).every(hit))],['Три дня за неделю',active>=3]]){
+ let b=document.createElement('span');b.textContent=(won?'✓ ':'○ ')+label;b.className=won?'won':'';$('badges').append(b)}
+ const last=historyList[0],a=historyList.filter(e=>e.n===last?.n).slice(0,5);
+ $('repeat').textContent=last?'Повторить '+nameOf(last.n):'Послушать выбранную ноту';
+ let hint='Послушай удобную ноту и повтори её на «а».';
+ if(last){
+ let prefix=nameOf(last.n)+' · попаданий '+a.filter(hit).length+' из '+a.length+'. ';
+ hint=prefix+(Math.abs(last.d)>1050?'Проверь октаву. Если цель неудобна, выбери другую.':a.length>=2&&a.every(hit)?'Попробуй соседнюю ноту, затем вернись к этой.':hit(last)?'Повтори без разгона на другой гласной.':last.d<0?'Последний звук ниже цели. Послушай ещё раз и начни чуть выше.':'Последний звук выше цели. Попробуй начать чуть ниже.')
+ }
+ $('tip').textContent=hint
+}
+
+function leave(){if(busy){stop();$('msg').textContent='Микрофон выключен.'}}window.addEventListener('pagehide',leave);document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else dashboard()});paint();diary()
 </script></body></html>
