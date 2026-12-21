@@ -12,6 +12,25 @@ let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,time=0,previou
 }catch(e){console.error(e);btn.hidden=true;hint.textContent='Статический вид (WebGL недоступен)';}})();
 
 
+(()=>{
+const btn=document.getElementById('rotate'),stage=document.getElementById('stage');
+if(!btn.hidden)return;
+const disc=stage.querySelector('.fallback-disc');
+disc.style.position='relative';disc.style.overflow='hidden';
+disc.style.background='repeating-radial-gradient(circle,#0b0d12 0 1px,#1c1e23 1.5px,#0b0d12 3px)';
+const light=document.createElement('div');
+light.style.cssText='position:absolute;inset:0;background:repeating-conic-gradient(from 25deg,#93b6e74a 0deg,transparent 42deg,#fa995527 80deg,transparent 102deg,transparent 144deg,#93b6e74a 180deg)';
+const label=document.createElement('div');
+label.style.cssText='position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#120f0a 0 5%,#ae6a41 6%,#d19c69 64%,#522e1b 65%,#ad7449 67%);color:#322216;text-align:center;line-height:1.04;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12%';
+label.innerHTML='<span>МУЗЫКА<br>РОСТОВА</span><span style="font-size:.65em">РОСТОВ-НА-ДОНУ</span>';
+disc.append(light,label);
+function size(){label.style.fontSize=Math.max(6,disc.clientWidth*.028)+'px'}size();window.addEventListener('resize',size);
+const spin=label.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:14500,iterations:Infinity});
+const sheen=light.animate([{transform:'rotate(-10deg)'},{transform:'rotate(16deg)'}],{duration:4600,direction:'alternate',iterations:Infinity});
+let pause=matchMedia('(prefers-reduced-motion: reduce)').matches;btn.hidden=false;
+function refresh(){for(const anim of [spin,sheen])pause?anim.pause():anim.play();btn.textContent=pause?'▷ Вращать':'Ⅱ Пауза';btn.setAttribute('aria-pressed',String(pause));btn.setAttribute('aria-label',pause?'Возобновить вращение':'Остановить вращение')}
+btn.onclick=()=>{pause=!pause;refresh()};refresh();
+})();
 (()=>{const video=document.querySelector('.session video'),wrap=video.parentNode,mode=document.querySelector('#mode'),rotate=document.querySelector('#rotate');
 let active=true,want=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 video.muted=true;video.src='don-jazz.mp4';function sync(){mode.setAttribute('aria-pressed',String(want));mode.textContent=want?'Только город':'С музыкантами';const can=want&&active&&!document.hidden&&rotate.getAttribute('aria-pressed')!=='true';if(can)video.play().catch(e=>{if(e.name!=='AbortError'){want=false;mode.textContent='Запустить видео';mode.setAttribute('aria-pressed','false')}});else video.pause();wrap.classList.toggle('on',want&&video.readyState>=2)}
