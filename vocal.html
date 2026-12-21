@@ -26,13 +26,30 @@
 #cabinet .actions{display:flex;gap:7px;flex-wrap:wrap}
 #cabinet .actions button{flex:1}
 @media(max-width:760px){#cabinet .grid{grid-template-columns:1fr;gap:10px}#cabinet article{padding:13px}.quick{gap:7px}.quick a{padding:8px 10px}#chart div{font-size:11px}}
+
+#passport{grid-column:1/-1}
+#pattern,textarea{width:100%;min-width:0;margin:6px 0 12px;font:inherit;color:inherit;background:#182b3a;border:1px solid #ffffff36;border-radius:12px;padding:10px}
+#pattern{height:48px;text-overflow:ellipsis}
+#trail,#pianoMap,.stats{display:grid;gap:4px;margin:14px 0;grid-template-columns:repeat(10,1fr)}
+#trail span{font-size:12px;background:#1a303e;text-align:center;padding:4px 0;border-radius:5px}
+#trail .past{color:#102431;background:#90dfcb}
+#trail .today{outline:2px solid #ffb879}
+#pianoMap{gap:2px;grid-template-columns:repeat(49,1fr);align-items:end}
+#pianoMap span{height:36px;background:#51606e;border-radius:2px}
+#pianoMap span.short{height:23px;background:#2d414e}
+#pianoMap span.yes{background:#91ebd4}
+.stats{grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{border-radius:12px;padding:10px;background:#162936;font-size:13px;color:#cad9e1}
+.stats strong{display:block;font-size:clamp(21px,4vw,36px);letter-spacing:-.04em}
+#steps button,#phrase{font-size:14px;margin:4px 2px;padding:9px}
+@media(max-width:420px){.stats div{padding:7px;font-size:11px;overflow-wrap:anywhere}#pattern{font-size:16px}}
 </style></head><body>
 <header><a href="./"><strong><i>♫</i> Музыка Ростова</strong></a><a href="shkoly-vokala.html">Школы вокала ↗</a></header>
 <main><h1>Попробуй свой голос</h1><p>Выбери удобную ноту. Послушай её до конца и спой на «а» в течение секунды.</p>
-<nav class="quick"><a href="#cabinet">Мой кабинет ↓</a><a href="#practice" id="shortcut">Упражнение дня</a></nav>
+<nav class="quick"><a href="#cabinet">Мой кабинет ↓</a><a href="#practice" id="shortcut">Упражнение дня</a><a href="#marathon">Марафон</a><a href="#ear">Слух</a><a href="#passport">Паспорт</a><a href="#bounds">Диапазон</a></nav>
 <div class="grid"><section class="box" id="studio"><div class="tabs"><button id="solo" aria-pressed="true">Одна нота</button><button id="five" aria-pressed="false">Пять нот</button></div>
 <div class="row"><label for="oct">Октава</label><div style="position:relative"><span id="olabel" style="display:block;padding:9px 14px;border:1px solid #ffffff44;border-radius:12px" aria-hidden="true"></span><select style="position:absolute;inset:0;width:100%;min-width:0;height:100%;opacity:0" id="oct"><option value="36">Большая · C2</option><option value="48" selected>Малая · C3</option><option value="60">Первая · C4</option><option value="72">Вторая · C5</option></select></div></div>
-<div id="series" hidden></div><div class="keys" id="keys"></div>
+<div id="series" hidden></div><button id="phrase" hidden>▶ Вся фраза</button><div id="steps" hidden><p id="direction"></p><button id="higher">Перейти вверх</button><button id="endScan">Завершить проверку</button></div><div class="keys" id="keys"></div>
 <div class="meter"><small>Нота для повтора</small><div class="note" id="target"></div><small id="freq"></small><div class="scale"><span id="pin" hidden></span></div><div class="labels"><span>−100 · ниже</span><span>точно</span><span>выше · +100</span></div><div id="feedback">Жду твою ноту</div><small id="heard">Допуск ±25 центов</small></div>
 <div class="buttons"><button id="listen">▶ Слушать</button><button class="primary" id="sing">Включить микрофон</button></div><p role="status" id="msg">Для начала нажми «Слушать». Клавиши тоже звучат.</p><button id="reset" hidden>Начать серию заново</button>
 <hr><small>Звук обрабатывается на устройстве. Записи голоса не сохраняются. История результатов — только в этом браузере.</small></section>
@@ -40,15 +57,28 @@
 <details><summary>Как считается результат?</summary><p>100 центов — один полутон. После устойчивого звука тренажёр показывает медианное отклонение от заданной высоты. Попадание в пределах 25 центов — условие этого упражнения. Шум, аккомпанемент и обертоны могут влиять на оценку.</p></details>
 <details><summary>Если микрофон не работает</summary><p>Открой страницу в Safari или Chrome, разреши микрофон для этого сайта. Проверь, что другие приложения его не используют. Пой один, без фонограммы.</p></details>
 <button id="demo">Проверить шкалу без микрофона</button>
-<hr><a href="#cabinet">Моя точность и диапазон ↓</a><h2>Мой дневник</h2><p id="compare"></p><div id="history"></div><details><summary>Управление историей</summary><p>Сохраняются последние 100 попыток. Для сравнения повтори ту же ноту через неделю.</p><button id="clear">Очистить дневник</button></details></aside></div>
+<hr><a href="#cabinet">Моя точность и диапазон ↓</a><h2>Мой дневник</h2><p id="compare"></p><div id="history"></div><details><summary>Управление историей</summary><p>Сохраняются последние 100 попыток. Очистка также удаляет прогресс марафона. Для сравнения повтори ту же ноту через неделю.</p><button id="clear">Очистить дневник</button></details></aside></div>
 <section class="box" id="cabinet">
 <div class="row"><h2>Мой кабинет</h2><a href="#studio">К клавишам ↑</a></div>
 <p>Упражнение дня, точность за неделю, освоенные ноты и достижения. Без регистрации. Результаты хранятся только в этом браузере.</p>
 <div class="grid">
 <article id="practice"><h3>Упражнение дня</h3><strong id="plan"></strong><p id="guide"></p><button class="primary" id="daily">Начать упражнение</button><p id="progress"></p><small>Для смены тональности сначала выбери удобную клавишу в режиме «Одна нота».</small></article>
 <article><h3>Точность за неделю</h3><strong id="week"></strong><div id="chart"></div><small>Доля попаданий в пределах ±25 центов по дням. Прочерк — нет попыток. Учитываются последние 100 попыток.</small></article>
-<article><h3>Мой диапазон</h3><strong id="spanNotes"></strong><p id="rangeHelp"></p><div class="actions"><button id="down">На полтона ↓</button><button id="up">На полтона ↑</button></div><p>Начни с удобной ноты. Каждая кнопка сдвигает цель на полтона и даёт её послушать. Если петь неудобно, остановись.</p><small>Учитываем ноты с двумя точными попаданиями. Крайние ноты показывают границы освоенного в тренажёре, а не пределы голоса.</small></article>
+<article id="bounds"><h3>Проверка диапазона</h3><p>Выбери удобную ноту на клавишах и начни с неё. Два точных повтора открывают следующий полутон. Дойди до комфортной нижней границы, затем вернись к стартовой ноте и пой вверх.</p><button id="scan" class="primary">Начать проверку</button><p id="scanInfo"></p><hr><strong id="spanNotes"></strong><p id="rangeHelp"></p><div class="actions"><button id="down">На полтона ↓</button><button id="up">На полтона ↑</button></div><p>Начни с удобной ноты. Каждая кнопка сдвигает цель на полтона и даёт её послушать. Если петь неудобно, остановись.</p><small>Учитываем ноты с двумя точными попаданиями. Крайние ноты показывают границы освоенного в тренажёре, а не пределы голоса.</small></article>
 <article><h3>Мои достижения</h3><strong id="level"></strong><div id="badges"></div><small>Уровни за 1, 3 и 7 освоенных нот в последних 100 попытках. Золотым отмечены выполненные условия.</small><hr><h3>Что попробовать дальше</h3><p id="tip"></p><button id="repeat">Повторить ноту</button></article>
+<article id="ear"><h3>Интервалы и мелодии</h3>
+<p>Выбери удобную клавишу в режиме «Одна нота». Послушай фразу целиком, затем повторяй по одной ноте с микрофоном.</p>
+<select aria-label="Упражнение на слух" id="pattern"></select>
+<button class="primary" id="earStart">Слушать и повторить</button></article>
+<article id="marathon"><h3>Марафон на 30 дней</h3><strong id="stage"></strong><div id="trail"></div><p id="lesson"></p><button id="go30" class="primary">Начать занятие</button><p>Спой все ноты по очереди. В зачёт идёт одно занятие за календарный день. Пропуски не обнуляют прогресс.</p><small id="persist">Прогресс марафона хранится отдельно от последних 100 попыток в этом браузере. Очистка дневника сбрасывает и марафон.</small></article>
+<article id="passport"><div class="row"><h3>Мой вокальный паспорт</h3><a href="#chart">График за неделю ↑</a></div>
+<div class="stats"><div><strong id="rate"></strong>точность за неделю</div><div><strong id="count"></strong>освоено нот</div><div><strong id="days30"></strong>дней марафона</div></div>
+<div id="pianoMap" role="img"></div><small>Освоенные ноты от C2 до C6 отмечены зелёным. Два попадания в пределах ±25 центов на каждую.</small>
+<p id="earned"></p>
+<details id="preview"><summary>Подготовить результат для друзей</summary><p>Проверь сообщение перед отправкой.</p>
+<textarea id="card" readonly aria-label="Текст результата" rows="6"></textarea>
+<div class="actions"><button id="share" class="primary">Поделиться результатом</button><button id="copy">Скопировать</button></div>
+<small>Отправится только текст из окна выше со ссылкой на тренажёр. Без записи голоса.</small><p role="status" id="notice"></p></details></article>
 </div></section>
 <section class="box"><h2>От ноты к песне</h2><p>Выбери одну короткую фразу. Сначала пропой мелодию на гласной, потом верни слова. Получилось сохранить высоту первой ноты?</p><div class="row"><a href="./#listen">Послушать «Ростовское танго»</a><a href="pesni-o-rostove.html">Песни о Ростове →</a></div></section>
 </main><footer><span>Музыка Ростова · Борис Тепикин</span><a href="./">На главную</a></footer>
@@ -75,23 +105,116 @@ function diary(){
 function sign(x){return (x>0?'+':'')+Math.round(x)}
 function show(d,f){$('pin').hidden=false;$('pin').style.left=Math.min(100,Math.max(0,50+d/2))+'%';$('feedback').textContent=Math.abs(d)<=25?'В точку':d<0?'Спой чуть выше':'Спой чуть ниже';if(Math.abs(d)>1100)$('feedback').textContent='Проверь октаву';$('heard').textContent=nameOf(Math.round(69+12*Math.log2(f/440)))+' · '+f.toFixed(1)+' Гц · '+sign(d)+' ц.'}
 function clearMeter(){$('pin').hidden=true;$('feedback').textContent='Жду твою ноту';$('heard').textContent='Допуск ±25 центов'}
-function paint(){updatePlan();$('down').disabled=note<=36;$('up').disabled=note>=84; $("olabel").textContent=$("oct").selectedOptions[0].textContent+" ▾";
- clearTimeout(demo);clearMeter();$('target').textContent=nameOf(note);$('freq').textContent=hz(note).toFixed(1)+' Гц';$('series').hidden=$('reset').hidden=!series;$('series').textContent='Нота '+(index+1)+' из 5 · '+seq.map(x=>nameOf(root+x).split(' · ')[0]).join(' — ');$('solo').setAttribute('aria-pressed',!series);$('five').setAttribute('aria-pressed',series);$('keys').replaceChildren();
- let w=0;for(let j=0;j<=12;j++){let m=+$('oct').value+j,b=document.createElement('button');if([1,3,6,8,10].includes(j)){b.className='black';b.style.left=w*12.5+'%'}else{w++;b.textContent=names[j%12]}b.setAttribute('aria-label',nameOf(m));b.setAttribute('aria-pressed',m===note);b.disabled=series&&m!==note;b.onclick=()=>{note=m;paint();tone()};$('keys').append(b)}
+function paint(){updatePlan();modeUI();$('down').disabled=note<=36;$('up').disabled=note>=84; $("olabel").textContent=$("oct").selectedOptions[0].textContent+" ▾";
+ clearTimeout(demo);clearMeter();$('target').textContent=nameOf(note);$('freq').textContent=hz(note).toFixed(1)+' Гц';$('series').hidden=$('reset').hidden=!series;$('series').textContent=(exercise?exercise.title+' · ':'')+'Нота '+(index+1)+' из '+seq.length+' · '+seq.map(x=>nameOf(root+x).split(' · ')[0]).join(' — ');$('solo').setAttribute('aria-pressed',!series);$('five').setAttribute('aria-pressed',series&&!exercise);$('keys').replaceChildren();
+ let w=0;for(let j=0;j<=12;j++){let m=+$('oct').value+j,b=document.createElement('button');if([1,3,6,8,10].includes(j)){b.className='black';b.style.left=w*12.5+'%'}else{w++;b.textContent=names[j%12]}b.setAttribute('aria-label',nameOf(m));b.setAttribute('aria-pressed',m===note);b.disabled=(series||scan)&&m!==note;b.onclick=()=>{note=m;paint();tone()};$('keys').append(b)}
 }
 function audio(){if(!ctx||ctx.state==='closed')ctx=new (window.AudioContext||window.webkitAudioContext)();return ctx.resume()}
-async function tone(){if(busy)return;clearTimeout(demo);try{await audio();let t=ctx.currentTime;quiet=performance.now()+1450;for(let k=1;k<=4;k++){let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz(note)*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.17/k**2,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+1.15);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.2)}$('msg').textContent='Дождись тишины, включи микрофон и спой на «а».'}catch{$('msg').textContent='Не удалось включить звук. Попробуй открыть страницу в Safari или Chrome.'}}
-function lock(on){busy=on;for(let el of document.querySelectorAll('#keys button,#listen,#oct,#solo,#five,#reset,#demo,#clear,#cabinet button'))el.disabled=on||(series&&el.parentElement===$('keys')&&el.getAttribute('aria-pressed')!=='true');$('sing').textContent=on?'Остановить':'Включить микрофон'}
+let exercise=null,scan=null,course=[],soundId=0,osc=[];
+const courseKey='rostov.voice.marathon.v1';
+try{course=JSON.parse(localStorage.getItem(courseKey)||'[]').filter(x=>typeof x?.date==='string'&&Number.isInteger(x.hits)&&Number.isInteger(x.size)).slice(0,30)}catch{canStore=false}
+function saveCourse(){try{localStorage.setItem(courseKey,JSON.stringify(course))}catch{canStore=false}}
+function stopSound(){soundId++;for(const o of osc)try{o.stop()}catch{}osc=[];quiet=0}
+async function play(notes){
+ if(busy)return;clearTimeout(demo);stopSound();let token=soundId;
+ try{await audio();if(token!==soundId||busy)return;
+ let multi=notes.length>1,dt=multi?.75:1.3,baseTime=ctx.currentTime;
+ quiet=performance.now()+notes.length*dt*1000+160;
+ notes.forEach((m,i)=>{let t=baseTime+i*dt;
+ for(let k=1;k<=4;k++){let o=ctx.createOscillator(),g=ctx.createGain();osc.push(o);o.frequency.value=hz(m)*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.17/k**2,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dt-.08);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dt)}})
+ $('msg').textContent=multi?'Прослушай всю фразу. Затем включи микрофон и спой первую ноту.':'Дождись тишины, включи микрофон и спой на «а».'
+ }catch{$('msg').textContent='Проверь, включён ли звук в браузере.'}
+}
+function tone(){return play([note])}
+const library=[
+ ['Малая секунда',[0,1]],['Большая секунда',[0,2]],['Малая терция',[0,3]],['Большая терция',[0,4]],['Чистая кварта',[0,5]],['Чистая квинта',[0,7]],['Терция вниз',[0,-4]],['Кварта вниз',[0,-5]],['Ступени',[0,2,4,2,0]],['Эхо',[0,3,2,0]],['Трезвучие',[0,4,7,4,0]],['Волна',[0,2,5,4,2,0]]
+];
+library.forEach(([title],i)=>$('pattern').add(new Option(title,i)));
+const training=[
+ [[0,0],[0,1],[0,2],[0,-2],[0,2,0]],
+ [[0,3,0],[0,4,0],[0,-3,0],[0,2,4],[0,4,2,0]],
+ [[0,5,0],[0,-5,0],[0,3,5,3],[0,2,4,5],[0,5,4,2,0]],
+ [[0,7,0],[0,4,7,4],[0,3,7,3],[0,-2,-4,-2,0],[0,7,5,4,0]],
+ [[0,1,3,1,0],[0,4,2,5,0],[0,-3,0,4,0],[0,5,2,7,5,0],[0,3,7,5,3,0]],
+ [[0,2,4,7,5,2,0],[0,-2,2,0,4,2,0],[0,3,5,7,5,3,0],[0,4,7,5,2,4,0],[0,2,4,7,5,4,2,0]]
+].flat();
+function lesson(i){return {title:'День '+(i+1)+' · '+['Близкие звуки','Терции','Кварты','Квинты','Скачки','Мелодии'][Math.floor(i/5)],notes:training[i],day:i}}
+function launch(task,start){
+ if(busy)return;reset(true);exercise=task;seq=task.notes;root=note=Math.max(36-Math.min(...seq),Math.min(84-Math.max(...seq),start));syncOct();paint();$('studio').scrollIntoView();play(seq.map(m=>root+m))
+}
+function modeUI(){
+ $('steps').hidden=!scan;$('phrase').hidden=!exercise;$('higher').hidden=scan?.dir>0;
+ if(scan)$('direction').textContent=(scan.dir<0?'Вниз':'Вверх')+' · точных повторов '+scan.wins+' из 2. Только в комфортной зоне.';
+ $('oct').disabled=!!(scan||exercise);
+}
+$('earStart').onclick=()=>{let [title,notes]=library[+$('pattern').value];launch({title,notes},note)};
+$('phrase').onclick=()=>play(seq.map(m=>root+m));
+function today(){return new Date().toDateString()}
+function already(){return course.some(c=>c.date===today())}
+function lessonIndex(){return Math.max(0,course.length-(already()||course.length===30?1:0))}
+$('go30').onclick=()=>launch(lesson(lessonIndex()),note);
+function completeLesson(){
+ if(exercise.day===undefined)return;
+ if(course.length===exercise.day&&!already()&&course.length<30){
+ course.push({date:today(),hits:scores.filter(x=>Math.abs(x)<=25).length,size:seq.length});saveCourse();dashboard();
+ $('msg').textContent+=course.length===30?' Марафон пройден!':' День '+course.length+' засчитан. Следующий урок завтра.'
+ }else $('msg').textContent+=' Это повторение. Зачёт уже есть.'
+}
+$('scan').onclick=()=>{let start=note;reset(false);note=start;scan={start,dir:-1,wins:0,notes:[]};syncOct();openStudio()};
+function scanResult(d){
+ if(Math.abs(d)<=25)scan.wins++;
+ modeUI();$('oct').disabled=true;
+ if(scan.wins===2){
+ scan.notes.push(note);$('sing').textContent=scan.dir<0?'На полтона ниже':'На полтона выше';
+ $('msg').textContent='Нота засчитана. Двигайся дальше, только если удобно.';
+ if(note+scan.dir<36||note+scan.dir>84)$('sing').textContent=scan.dir<0?'Перейти вверх':'Завершить проверку'
+ }else $('msg').textContent='Микрофон выключен. Повтори ноту или закончи проверку.'
+}
+function nextScan(){
+ let m=note+scan.dir;if(m<36)return $('higher').click();if(m>84)return endScan();
+ scan.wins=0;note=m;lock(false);syncOct();openStudio()
+}
+$('higher').onclick=()=>{scan.dir=1;note=scan.start;scan.wins=0;if(scan.notes.includes(note))return nextScan();lock(false);syncOct();openStudio()};
+function endScan(){
+ let a=scan.notes.sort((a,b)=>a-b),m=scan.start;
+ let result=a.length?'Эта проверка · '+nameOf(a[0])+(a.length>1?' — '+nameOf(a[a.length-1]):'')+'.':'В этой проверке пока нет двух попаданий на одну ноту.';
+ reset(false);note=m;syncOct();paint();$('scanInfo').textContent=$('msg').textContent=result;$('bounds').scrollIntoView()
+}
+$('endScan').onclick=endScan;
+function passport(total,ok,learned){
+ let pct=total?Math.round(100*ok/total)+'%':'—',t=lesson(lessonIndex());
+ $('rate').textContent=pct;$('count').textContent=learned.length;$('days30').textContent=course.length+'/30';
+ $('stage').textContent=course.length===30?'Марафон завершён':t.title;
+ $('lesson').textContent=(already()?'Сегодня уже есть зачёт. ':'')+t.notes.length+' нот. Для начала выбери удобный звук на клавишах.';
+ $('go30').textContent=already()||course.length===30?'Повторить занятие':'Начать день '+(course.length+1);
+ if(!canStore)$('persist').textContent='Браузер ограничил сохранение. Прогресс может потеряться.';
+ $('trail').replaceChildren();training.forEach((_,i)=>{let item=document.createElement('span');item.textContent=i+1;item.className=i<course.length?'past':i===course.length&&!already()?'today':'';if(course[i])item.title=course[i].hits+' из '+course[i].size;$('trail').append(item)});
+ $('pianoMap').replaceChildren();$('pianoMap').setAttribute('aria-label','Освоенные ноты · '+(learned.map(nameOf).join(', ')||'пока нет'));
+ for(let m=36;m<=84;m++){let bar=document.createElement('span');bar.title=nameOf(m);bar.className=(names[m%12].includes('♯')?'short ':'')+(learned.includes(m)?'yes':'');$('pianoMap').append(bar)}
+ $('earned').textContent=$('level').textContent+' · '+([...document.querySelectorAll('#badges .won')].map(e=>e.textContent).join(' ')||'Впереди первое достижение');
+ let text=['Я тренируюсь на «Музыке Ростова»!'];
+ if(total)text.push('За 7 дней в дневнике — '+ok+' из '+total+' точных попаданий ('+pct+').');
+ if(learned.length)text.push('Освоено нот — '+learned.length+'.');
+ if(course.length)text.push('Марафон — '+course.length+' из 30 дней.');
+ text.push('Попробуй свой голос 🎹','https://tepikinb-blip.github.io/vocal.html');
+ let str=text.join('\n');if($('card').value!==str){$('card').value=str;$('notice').textContent=''}
+ $('share').hidden=!navigator.share
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('card').value);$('notice').textContent='Скопировано. Вставь текст в сообщение.'}catch{$('card').focus();$('card').select();$('notice').textContent='Выбери «Скопировать» в меню выделенного текста.'}};
+$('share').onclick=async()=>{try{await navigator.share({text:$('card').value});$('notice').textContent='Меню закрыто.'}catch(e){$('notice').textContent=e.name==='AbortError'?'Отправка отменена.':'Скопируй текст и вставь в сообщение.'}};
+
+function lock(on){busy=on;for(let el of document.querySelectorAll('#keys button,#listen,#oct,#solo,#five,#reset,#demo,#clear,#cabinet button,#pattern,#steps button,#phrase'))el.disabled=on||((series||scan)&&el.parentElement===$('keys')&&el.getAttribute('aria-pressed')!=='true');$('oct').disabled=on||!!(exercise||scan);$('sing').textContent=on?'Остановить':'Включить микрофон'}
 function stop(){run++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(source)source.disconnect();source=null;lock(false);$('down').disabled=note<=36;$('up').disabled=note>=84}
-function reset(v){seq=normal;dailyKey='';root=+$('oct').value;lock(false);series=v;index=0;scores=[];advance=false;note=+$('oct').value+(v?0:7);paint();$('msg').textContent='Нажми «Слушать», потом включи микрофон.'}
+function reset(v){stopSound();exercise=null;scan=null;seq=normal;dailyKey='';root=+$('oct').value;lock(false);series=v;index=0;scores=[];advance=false;note=+$('oct').value+(v?0:7);paint();$('msg').textContent='Нажми «Слушать», потом включи микрофон.'}
 function finish(d){
  stop();d=Math.round(d);show(d,hz(note)*2**(d/1200));historyList.unshift({at:Date.now(),n:note,d,...(dailyKey?{day:dailyKey,step:index}:{})});historyList=historyList.slice(0,100);save();diary();
  $('msg').textContent='Микрофон выключен. Повтори попытку или выбери другую ноту.';
- if(series){scores.push(d);advance=true;$('sing').textContent=index===4?'Ещё серия':'Следующая нота';$('msg').textContent=index===4?'Серия завершена. Попаданий — '+scores.filter(x=>Math.abs(x)<=25).length+' из 5.':'Микрофон выключен. Перейди к следующей ноте.'}
+ if(scan){scanResult(d);return}if(series){scores.push(d);advance=true;$('sing').textContent=index===seq.length-1?'Ещё серия':'Следующая нота';$('msg').textContent=index===seq.length-1?'Серия завершена. Попаданий — '+scores.filter(x=>Math.abs(x)<=25).length+' из '+seq.length+'.':'Микрофон выключен. Перейди к следующей ноте.';if(index===seq.length-1&&exercise)completeLesson()}
 }
 async function sing(){
  if(busy){stop();$('msg').textContent='Микрофон выключен.';return}
- if(advance){if(index===4){index=0;scores=[];advance=false;note=root;syncOct()}else{advance=false;index++;note=root+seq[index];syncOct()}lock(false);paint();tone();return}
+ if(scan&&scan.wins>=2){nextScan();return}
+ if(advance){if(index===seq.length-1){index=0;scores=[];advance=false;note=root;syncOct()}else{advance=false;index++;note=root+seq[index];syncOct()}lock(false);paint();tone();return}
  clearTimeout(demo);clearMeter();if(!navigator.mediaDevices?.getUserMedia){$('msg').textContent='Открой эту страницу по HTTPS в Safari или Chrome, чтобы включить микрофон.';return}
  let id=++run;lock(true);$('msg').textContent='Разреши доступ к микрофону.';
  try{await audio();if(run!==id)return;let s=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:false}});if(run!==id){s.getTracks().forEach(t=>t.stop());return}stream=s;await ctx.resume();if(id!==run)return;
@@ -105,8 +228,8 @@ async function sing(){
  tick()
  }catch(e){if(run===id){stop();$('msg').textContent=e.name==='NotAllowedError'?'Микрофон заблокирован. Разреши его в настройках сайта.':'Микрофон недоступен. Проверь подключение и повтори попытку.'}}
 }
-$('solo').onclick=()=>reset(false);$('five').onclick=()=>reset(true);$('reset').onclick=()=>dailyKey?$('daily').click():reset(true);$('oct').onchange=()=>reset(series);$('listen').onclick=tone;$('sing').onclick=sing;
-$('clear').onclick=()=>{if(confirm('Удалить все результаты на этом устройстве?')){reset(false);historyList=[];save();diary()}};
+$('solo').onclick=()=>reset(false);$('five').onclick=()=>reset(true);$('reset').onclick=()=>exercise?launch(exercise,root):dailyKey?$('daily').click():reset(true);$('oct').onchange=()=>reset(series);$('listen').onclick=tone;$('sing').onclick=sing;
+$('clear').onclick=()=>{if(confirm('Удалить все результаты на этом устройстве?')){reset(false);historyList=[];course=[];$('scanInfo').textContent='';saveCourse();save();diary()}};
 $('demo').onclick=()=>{clearTimeout(demo);let a=[-65,-36,-12,0,45,28,5];function next(){let d=a.shift();show(d,hz(note)*2**(d/1200));$('msg').textContent='Пример движения шкалы. В дневник не записывается.';if(a.length)demo=setTimeout(next,520);else demo=setTimeout(()=>{clearMeter();$('msg').textContent='Пример завершён.'},1400)}next()};
 const dayId=t=>new Date(t).toDateString(),hit=e=>Math.abs(e.d)<=25;
 const plans=[
@@ -161,8 +284,8 @@ function dashboard(){
  let prefix=nameOf(last.n)+' · попаданий '+a.filter(hit).length+' из '+a.length+'. ';
  hint=prefix+(Math.abs(last.d)>1050?'Проверь октаву. Если цель неудобна, выбери другую.':a.length>=2&&a.every(hit)?'Попробуй соседнюю ноту, затем вернись к этой.':hit(last)?'Повтори без разгона на другой гласной.':last.d<0?'Последний звук ниже цели. Послушай ещё раз и начни чуть выше.':'Последний звук выше цели. Попробуй начать чуть ниже.')
  }
- $('tip').textContent=hint
+ $('tip').textContent=hint;passport(total,ok,learned)
 }
 
-function leave(){if(busy){stop();$('msg').textContent='Микрофон выключен.'}}window.addEventListener('pagehide',leave);document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else dashboard()});paint();diary()
+function leave(){stopSound();if(busy){stop();$('msg').textContent='Микрофон выключен.'}}window.addEventListener('pagehide',leave);document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else dashboard()});paint();diary()
 </script></body></html>
