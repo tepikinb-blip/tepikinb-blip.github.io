@@ -43,6 +43,18 @@
 .stats strong{display:block;font-size:clamp(21px,4vw,36px);letter-spacing:-.04em}
 #steps button,#phrase{font-size:14px;margin:4px 2px;padding:9px}
 @media(max-width:420px){.stats div{padding:7px;font-size:11px;overflow-wrap:anywhere}#pattern{font-size:16px}}
+
+#win{color:#ffcb98;font-weight:700;font-size:15px}
+#game progress{display:block;width:100%;accent-color:#86ebca;margin:8px 0 14px;height:10px}
+#tasks{display:grid;gap:7px;margin:12px 0}
+#tasks div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #ffffff20;padding-bottom:5px;font-size:14px}
+#tasks b{white-space:nowrap;color:#ffcb98}
+#fx{margin:12px 0;font-size:14px}#fx button{font-size:14px;padding:9px}
+#fx input{width:18px;height:18px;vertical-align:middle;accent-color:#86ebca}
+#shower{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}
+#shower i{position:absolute;top:-20px;width:7px;height:13px;border-radius:2px;animation:rain 1.25s ease-in both}
+@keyframes rain{to{transform:translate(var(--x),110vh) rotate(610deg)}}
+@media(prefers-reduced-motion:reduce){#shower{display:none}}
 </style><style>
 #tryVoice{display:block;width:100%;margin:0 0 6px;min-height:50px}#hintVoice{display:block;margin-bottom:14px}
 #dock{display:none}
@@ -73,6 +85,13 @@ html{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 #studio .scale{--band:#60dbb678}
 #studio .meter.tuned .scale{--band:#228767}
 #studio .tuned #pin{background:#fff}
+#warmBox{border:1px solid #85dfc659;border-radius:16px;padding:12px;margin:12px 0;background:#112831}
+#warmBox summary{cursor:pointer;color:#96efd5;font-weight:700;padding:4px 0}
+#warmPick{width:100%;margin-top:10px;font:inherit;color:inherit;background:#182b3a;border:1px solid #ffffff36;border-radius:12px;padding:10px}
+#warmBox button{font-size:14px;padding:10px 8px}#warmTip{margin:8px 0;font-size:14px}
+#warmPath{display:flex;gap:3px;margin-top:8px}#warmPath span{flex:1;text-align:center;background:#243f49;border-radius:8px;font-size:14px;padding:6px 0}
+#warmPath .lit{background:#96efd5;color:#10212c;font-weight:bold}
+#studio.warming #responseButtons,#studio.warming #tryVoice,#studio.warming #hintVoice{display:none}
 #studio.inUnison #responseButtons,#studio.inUnison #tryVoice,#studio.inUnison #hintVoice{display:none}
 </style></head><body>
 <header><a href="./"><strong><i>♫</i> Музыка Ростова</strong></a><a href="shkoly-vokala.html">Школы вокала ↗</a></header><aside hidden id="music-analytics-notice" aria-label="Статистика тренажёра" style="margin:12px auto;width:min(92%,1050px);box-sizing:border-box;padding:14px;background:#182330;border:1px solid #977454;border-radius:12px;font-size:14px;line-height:1.45">
@@ -87,7 +106,13 @@ html{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <small id="holdInfo"></small><small id="nextLevel" hidden></small><div class="tabs"><button id="solo" aria-pressed="true">Одна нота</button><button id="five" aria-pressed="false">Пять нот</button></div>
 <div class="row"><label for="oct">Октава</label><div style="position:relative"><span id="olabel" style="display:block;padding:9px 14px;border:1px solid #ffffff44;border-radius:12px" aria-hidden="true"></span><select style="position:absolute;inset:0;width:100%;min-width:0;height:100%;opacity:0" id="oct"><option value="36">Большая · C2</option><option value="48" selected>Малая · C3</option><option value="60">Первая · C4</option><option value="72">Вторая · C5</option></select></div></div>
 <div id="series" hidden></div><button id="phrase" hidden>▶ Вся фраза</button><div id="steps" hidden><p id="direction"></p><button id="higher">Перейти вверх</button><button id="endScan">Завершить проверку</button></div><div class="keys" id="keys"></div>
-<div class="meter"><small>Нота для повтора</small><div class="note" id="target"></div><small id="freq"></small><div class="scale"><span id="pin" hidden></span></div><div class="labels"><span>−100 · ниже</span><span>точно</span><span>выше · +100</span></div><div id="feedback">Жду твою ноту</div><small id="heard">Допуск ±50 центов</small></div>
+<details id="warmBox"><summary>Распевки · спой фразу целиком</summary>
+<small>Выбери удобную клавишу выше. Пой в наушниках, чтобы микрофон слышал твой голос. Без баллов и записи в дневник.</small>
+<select id="warmPick" aria-label="Распевка"><option value="0">Ступени · м-м-м</option><option value="1">Трезвучие · ма-ма-ма</option><option value="2">Волна · у-у-у</option></select>
+<p id="warmTip"></p><div class="row"><button id="warmDown">− полтона</button><button id="warmUp">+ полтона</button></div>
+<div class="buttons"><button id="warmHear">Послушать</button><button class="primary" id="warmGo">Спеть вместе</button></div>
+<small id="warmText" role="status"></small><div id="warmPath"></div></details>
+<div class="meter"><small>Нота для повтора</small><div class="note" id="target"></div><small id="freq"></small><div class="scale"><span id="pin" hidden></span></div><div class="labels"><span>−100 · ниже</span><span>точно</span><span>выше · +100</span></div><div id="feedback">Жду твою ноту</div><div id="win" aria-live="polite"></div><small id="heard">Допуск ±50 центов</small></div>
 <div id="duetBox">
 <small id="duetHelp"><strong>Пой в наушниках.</strong> Иначе микрофон может принять звук пианино за твой голос.</small>
 <button class="primary" id="duet" aria-describedby="duetHelp">Пение в унисон</button>
@@ -96,7 +121,7 @@ html{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <small>Пой вместе с нотой до нажатия «Стоп». Без оценки и записи в дневник.</small>
 </div>
 <div class="buttons" id="responseButtons"><button id="listen">▶ Слушать</button><button class="primary" id="sing">Включить микрофон</button></div><div id="freeBox" style="margin-top:10px"><button id="free" style="width:100%">Свободное пение</button><small>Микрофон до нажатия «Стоп» или ухода со страницы. Без записи в дневник.</small></div><p role="status" id="msg">Выбери ноту на клавишах и режим пения.</p><button id="reset" hidden>Начать серию заново</button>
-<hr><button class="primary" id="tryVoice">Начать 5 нот</button><small id="hintVoice">До 15 секунд на ноту. Сначала подстрой голос. Для зачёта удержи ноту в зелёной зоне.</small><small>Звук обрабатывается на устройстве. Записи голоса не сохраняются. История результатов — только в этом браузере.</small></section>
+<hr><button class="primary" id="tryVoice">Начать 5 нот</button><small id="hintVoice">До 15 секунд на ноту. Сначала подстрой голос. Для зачёта удержи ноту в зелёной зоне.</small><div id="fx" class="row"><label><input id="claps" type="checkbox"> Аплодисменты</label><label><input id="rain" type="checkbox"> Конфетти</label><button id="fxTest">Проверить эффекты</button></div><small id="fxNote">Аплодисменты звучат после выключения микрофона. В режиме «Начать 5 нот» — в конце серии.</small><small>Звук обрабатывается на устройстве. Записи голоса не сохраняются. История результатов — только в этом браузере.</small></section>
 <aside class="box"><h2>Как попасть в ноту</h2><p>Если индикатор слева, спой чуть выше. Если справа — чуть ниже. Зелёная зона означает, что ты близко к цели.</p><p>Если петь неудобно, смени октаву. Не тянись за высокой нотой через силу.</p>
 <details><summary>Как считается результат?</summary><p>100 центов — один полутон. После устойчивого звука тренажёр показывает медианное отклонение от заданной высоты. Ширина зелёной зоны зависит от сложности. Первые 0,3 с даём на подстройку. Краткие отклонения допустимы. В упражнениях нужен устойчивый звук в пределах допуска выбранного уровня. В унисоне и свободном пении шкала работает без зачёта. Шум, аккомпанемент и обертоны могут влиять на оценку.</p></details>
 <details><summary>Если микрофон не работает</summary><p>Открой страницу в Safari или Chrome, разреши микрофон для этого сайта. Проверь, что другие приложения его не используют. Пой один, без фонограммы.</p></details>
@@ -105,6 +130,11 @@ html{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <section class="box" id="cabinet">
 <div class="row"><h2>Мой кабинет</h2><a href="#studio">К клавишам ↑</a></div>
 <p>Упражнение дня, точность за неделю, освоенные ноты и достижения. Без регистрации. Результаты хранятся только в этом браузере.</p>
+<article id="game"><div class="row"><h3>Задания дня</h3><strong id="xp"></strong></div>
+<progress id="xpBar" aria-label="Опыт до следующего уровня" max="100"></progress>
+<small>+5 XP за попадание на любой сложности. Каждые 100 XP — новый игровой уровень. Бонусы выдаются раз в день.</small>
+<div id="tasks"></div><button id="holdGoal">Удержать ноту 3 секунды</button>
+<small>Выбери удобную клавишу заранее. После сигнала спой эту ноту.</small><p id="gameBadges"></p></article>
 <div class="grid">
 <article id="practice"><h3>Упражнение дня</h3><strong id="plan"></strong><p id="guide"></p><button class="primary" id="daily">Начать упражнение</button><p id="progress"></p><small>Для смены тональности сначала выбери удобную клавишу в режиме «Одна нота».</small></article>
 <article><h3>Точность за неделю</h3><strong id="week"></strong><div id="chart"></div><small>Доля попаданий по дням с учётом уровня каждой попытки. Прочерк — нет попыток. Учитываются последние 100 попыток.</small></article>
@@ -214,23 +244,25 @@ function show(d,f){$('pin').parentElement.parentElement.classList.toggle('tuned'
  if(Math.abs(dist-1200)<100)label=d<0?'Звучишь на октаву ниже':'Звучишь на октаву выше';
  $('feedback').textContent=label;$('heard').textContent=nameOf(Math.round(69+12*Math.log2(f/440)))+' · '+f.toFixed(1)+' Гц · '+sign(d)+' ц.'}
 function clearMeter(){$('pin').parentElement.parentElement.classList.remove('tuned');$('pin').hidden=true;$('feedback').textContent='Жду твою ноту';$('heard').textContent='Допуск ±'+tolerance+' центов'}
-function paint(){updatePlan();modeUI();$('down').disabled=note<=36;$('up').disabled=note>=84; $("olabel").textContent=$("oct").selectedOptions[0].textContent+" ▾";
+function paint(){warmUI();updatePlan();modeUI();$('down').disabled=note<=36;$('up').disabled=note>=84; $("olabel").textContent=$("oct").selectedOptions[0].textContent+" ▾";
  clearTimeout(demo);clearMeter();$('target').textContent=nameOf(note);$('freq').textContent=hz(note).toFixed(1)+' Гц';$('series').hidden=$('reset').hidden=!series;$('series').textContent=(exercise?exercise.title+' · ':'')+'Нота '+(index+1)+' из '+seq.length+' · '+seq.map(x=>nameOf(root+x).split(' · ')[0]).join(' — ');$('solo').setAttribute('aria-pressed',!series);$('five').setAttribute('aria-pressed',series&&!exercise);$('keys').replaceChildren();
  let w=0;for(let j=0;j<=12;j++){let m=+$('oct').value+j,b=document.createElement('button');if([1,3,6,8,10].includes(j)){b.className='black';b.style.left=w*12.5+'%'}else{w++;b.textContent=names[j%12]}b.setAttribute('aria-label',nameOf(m));b.setAttribute('aria-pressed',m===note);b.disabled=(series||scan)&&m!==note;b.onclick=()=>{note=m;paint();tone()};$('keys').append(b)}
 }
-function audio(){if(!ctx||ctx.state==='closed')ctx=new (window.AudioContext||window.webkitAudioContext)();return ctx.resume()}
+function audio(){muteClap();if(!ctx||ctx.state==='closed')ctx=new (window.AudioContext||window.webkitAudioContext)();return ctx.resume()}
 let exercise=null,scan=null,course=[],soundId=0,osc=[];
 const courseKey='rostov.voice.marathon.v1';
 try{course=JSON.parse(localStorage.getItem(courseKey)||'[]').filter(x=>typeof x?.date==='string'&&Number.isInteger(x.hits)&&Number.isInteger(x.size)).slice(0,30)}catch{canStore=false}
 function saveCourse(){try{localStorage.setItem(courseKey,JSON.stringify(course))}catch{canStore=false}}
-function stopSound(){pianoBus=null;soundId++;for(const o of osc)try{o.stop()}catch{}osc=[];quiet=0}
-async function play(notes,autoId){
+function stopSound(){muteClap();pianoBus=null;soundId++;for(const o of osc)try{o.stop()}catch{}osc=[];quiet=0}
+async function play(notes,autoId,practice=false){
  if(busy&&autoId!==run)return;clearTimeout(demo);stopSound();let token=soundId;
  try{await audio();if(token!==soundId||(busy&&autoId!==run))return;
- let multi=notes.length>1,dt=multi?.75:1.3,baseTime=ctx.currentTime;
+ let multi=notes.length>1,dt=practice?1:multi?.75:1.3,baseTime=ctx.currentTime+(practice?1.5:0);
+ if(practice)warm.start=baseTime;
  quiet=performance.now()+notes.length*dt*1000+160;
  notes.forEach((m,i)=>{let t=baseTime+i*dt;
  for(let k=1;k<=4;k++){let o=ctx.createOscillator(),g=ctx.createGain();osc.push(o);o.frequency.value=hz(m)*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.48/k**2,t+.012);g.gain.linearRampToValueAtTime(.36/k**2,t+.18);g.gain.exponentialRampToValueAtTime(.0001,t+dt-.08);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dt)}})
+ if(practice)return true;
  if(autoId){$('msg').textContent='Слушай ноту…';return} $('msg').textContent=series||scan?'Прослушай и повтори после окончания звука.':multi?'Прослушай всю фразу. Затем включи микрофон и спой первую ноту.':'В наушниках выбери «Пение в унисон». Для повтора дождись тишины и включи микрофон.'
  }catch{if(autoId){if(autoId!==run)return;stop()}$('msg').textContent='Проверь, включён ли звук в браузере.'}
 }
@@ -239,6 +271,69 @@ const library=[
  ['Малая секунда',[0,1]],['Большая секунда',[0,2]],['Малая терция',[0,3]],['Большая терция',[0,4]],['Чистая кварта',[0,5]],['Чистая квинта',[0,7]],['Терция вниз',[0,-4]],['Кварта вниз',[0,-5]],['Ступени',[0,2,4,2,0]],['Эхо',[0,3,2,0]],['Трезвучие',[0,4,7,4,0]],['Волна',[0,2,5,4,2,0]]
 ];
 library.forEach(([title],i)=>$('pattern').add(new Option(title,i)));
+let warm=null;
+const drills=[
+ ['Ступени','Сомкни губы и мягко тяни «м-м-м». Веди звук вверх и обратно без разрывов.'],
+ ['Трезвучие','На каждой ноте спой «ма». Сохраняй одинаковую громкость на подъёме и спуске.'],
+ ['Волна','На одной гласной «у» плавно соедини все ноты. Если неудобно, опусти тональность.']
+];
+function selectedDrill(){
+ const [title,tip]=drills[+$('warmPick').value||0];
+ return {tip,steps:library.find(x=>x[0]===title)[1]}
+}
+function warmUI(on=busy){
+ const {tip,steps}=selectedDrill(),b=warm?warm.base:note;
+ $('warmBox').hidden=!!(series||scan||(on&&!warm));
+ $('studio').classList.toggle('warming',!!warm);
+ $('warmTip').textContent=tip;
+ $('warmPick').disabled=on;$('warmDown').disabled=on||b<=36;$('warmUp').disabled=on||b+Math.max(...steps)>=84;
+ const high=b+Math.max(...steps)>84;
+ $('warmHear').disabled=on||high;$('warmGo').disabled=!!((on&&!warm)||high);
+ $('warmGo').textContent=warm?'Стоп':'Спеть вместе';
+ $('warmText').textContent=high?'Выбери ноту ниже.':nameOf(b)+' · '+steps.length+' нот';
+ markWarm(-1)
+}
+function markWarm(pos){
+ const b=warm?warm.base:note;
+ $('warmPath').replaceChildren(...selectedDrill().steps.map((d,i)=>{const chip=document.createElement('span');chip.textContent=names[(b+d)%12];if(i===pos)chip.className='lit';return chip}))
+}
+$('warmPick').onchange=()=>{stopSound();warmUI()};
+function shiftWarm(delta){if(busy)return;note+=delta;syncOct();paint();tone()}
+$('warmDown').onclick=()=>shiftWarm(-1);$('warmUp').onclick=()=>shiftWarm(1);
+$('warmHear').onclick=()=>{if(!busy)play(selectedDrill().steps.map(d=>note+d))};
+$('warmBox').ontoggle=()=>{if(warm&&!$('warmBox').open)leave()};
+$('warmGo').onclick=()=>{
+ if(warm){leave();return}if(busy||series||scan)return;
+ stopSound();warm={base:note,notes:selectedDrill().steps.map(d=>note+d)};free=true;
+ $('warmText').textContent='Подготовка…';sing();$('warmBox').scrollIntoView({block:'start'})
+};
+async function warmRun(id){
+ const w=warm,buf=new Float32Array(4096);
+ if(!await play(w.notes,id,true)||run!==id)return;
+ let last=-2,readAt=-1,values=[];
+ function step(){
+  if(run!==id||warm!==w)return;
+  const time=ctx.currentTime-w.start,i=Math.max(-1,Math.floor(time));
+  if(i>=w.notes.length){
+   stop();$('warmText').textContent='Фраза закончилась. Повтори или смени высоту на полтона.';
+   $('msg').textContent='Микрофон выключен.';return
+  }
+  if(i!==last){
+   last=i;values=[];clearMeter();markWarm(i);
+   $('warmText').textContent=i<0?'Приготовься…':'Пой · '+(i+1)+' из '+w.notes.length;
+   $('msg').textContent=i<0?'Сделай спокойный вдох.':'Пой вместе с пианино.';
+   if(i>=0){note=w.notes[i];$('target').textContent=nameOf(note);$('freq').textContent=hz(note).toFixed(1)+' Гц'}
+  }
+  if(i>=0&&time-i>.1&&time-readAt>.05){
+   readAt=time;analyser.getFloatTimeDomainData(buf);const f=pitch(buf,ctx.sampleRate);
+   if(f){values.push(1200*Math.log2(f/hz(note)));if(values.length>3)values.shift();
+    const d=[...values].sort((a,b)=>a-b)[Math.floor(values.length/2)];show(d,hz(note)*2**(d/1200))
+   }else{values=[];clearMeter()}
+  }
+  requestAnimationFrame(step)
+ }
+ step()
+}
 const training=[
  [[0,0],[0,1],[0,2],[0,-2],[0,2,0]],
  [[0,3,0],[0,4,0],[0,-3,0],[0,2,4],[0,4,2,0]],
@@ -326,14 +421,14 @@ function highlight(){
  for(let a of document.querySelectorAll('#dock a')){if(a.hash===(['#ear','#cabinet'].includes(hash)?hash:'#studio')&&a.pathname===location.pathname)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
 }
 window.addEventListener('hashchange',highlight);highlight();
-function lock(on){$("difficulty").disabled=on;duetUI(on);$("freeBox").hidden=!!(series||scan||on);$("tryVoice").disabled=on;busy=on;for(let el of document.querySelectorAll('#keys button,#listen,#oct,#solo,#five,#reset,#demo,#clear,#cabinet button,#pattern,#steps button,#phrase'))el.disabled=on||((series||scan)&&el.parentElement===$('keys')&&el.getAttribute('aria-pressed')!=='true');$('oct').disabled=on||!!(exercise||scan);$('sing').textContent=on?'Стоп':'Включить микрофон'}
-function stop(){if(unison){stopSound();unison=false;clearMeter()}free=false;run++;if(fast){fast=false;stopSound();$("studio").classList.remove("running");abandonExercise();requestAnimationFrame(()=>{if(!busy)$("msg").scrollIntoView({block:"center"})});}if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(source)source.disconnect();source=null;lock(false);$('down').disabled=note<=36;$('up').disabled=note>=84}
+function lock(on){warmUI(on);$('fxTest').disabled=on;if(on)$('win').textContent='';$("difficulty").disabled=on;duetUI(on);$("freeBox").hidden=!!(series||scan||on);$("tryVoice").disabled=on;busy=on;for(let el of document.querySelectorAll('#keys button,#listen,#oct,#solo,#five,#reset,#demo,#clear,#cabinet button,#pattern,#steps button,#phrase'))el.disabled=on||((series||scan)&&el.parentElement===$('keys')&&el.getAttribute('aria-pressed')!=='true');$('oct').disabled=on||!!(exercise||scan);$('sing').textContent=on?'Стоп':'Включить микрофон'}
+function stop(){if(warm){note=warm.base;warm=null;stopSound();syncOct();clearMeter();$('target').textContent=nameOf(note);$('freq').textContent=hz(note).toFixed(1)+' Гц'}challenge=false;if(unison){stopSound();unison=false;clearMeter()}free=false;run++;if(fast){fast=false;stopSound();$("studio").classList.remove("running");abandonExercise();requestAnimationFrame(()=>{if(!busy)$("msg").scrollIntoView({block:"center"})});}if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(source)source.disconnect();source=null;lock(false);$('down').disabled=note<=36;$('up').disabled=note>=84}
 function reset(v){abandonExercise();stopSound();exercise=null;scan=null;seq=normal;dailyKey='';root=+$('oct').value;lock(false);series=v;index=0;scores=[];advance=false;note=+$('oct').value+(v?0:7);paint();$('msg').textContent='Выбери режим или нажми «Слушать» и повтори ноту.'}
 function finish(d,passed=true){
- let auto=fast;if(!auto)stop();d=Math.round(d);show(d,hz(note)*2**(d/1200));historyList.unshift({at:Date.now(),n:note,d,limit:tolerance,passed,...(dailyKey?{day:dailyKey,step:index}:{})});historyList=historyList.slice(0,100);save();diary();
+ let auto=fast;scoreGame(passed);if(!auto){stop();if(passed)applaud()}d=Math.round(d);show(d,hz(note)*2**(d/1200));historyList.unshift({at:Date.now(),n:note,d,limit:tolerance,passed,...(dailyKey?{day:dailyKey,step:index}:{})});historyList=historyList.slice(0,100);save();diary();
  $('msg').textContent='Микрофон выключен. Повтори попытку или выбери другую ноту.';
  if(!passed){$('pin').parentElement.parentElement.classList.remove('tuned');$('feedback').textContent='Попробуй ещё раз';$('msg').textContent='Время вышло. Попробуй удержать ноту чуть дольше.'}
- if(auto){scores.push(passed);if(index===seq.length-1){endExercise();stop();advance=true;$('sing').textContent='Ещё серия';$('msg').textContent='Готово! Попаданий — '+scores.filter(Boolean).length+' из 5. Микрофон выключен.';return}let token=run;$('msg').textContent='Дальше '+nameOf(root+seq[index+1]);setTimeout(()=>{if(run===token){note=root+seq[++index];syncOct();paint();lock(true);capture(token)}},900);return}
+ if(auto){scores.push(passed);if(index===seq.length-1){endExercise();stop();if(scores.some(Boolean))applaud();advance=true;$('sing').textContent='Ещё серия';$('msg').textContent='Готово! Попаданий — '+scores.filter(Boolean).length+' из 5. Микрофон выключен.';return}let token=run;$('msg').textContent='Дальше '+nameOf(root+seq[index+1]);setTimeout(()=>{if(run===token){note=root+seq[++index];syncOct();paint();lock(true);capture(token)}},900);return}
  if(scan){scanAttempt=true;scanResult(passed);return}
  if(!series||index===seq.length-1)endExercise();
  if(series){scores.push(passed);advance=true;$('sing').textContent=index===seq.length-1?'Ещё серия':'Следующая нота';$('msg').textContent=index===seq.length-1?'Серия завершена. Попаданий — '+scores.filter(Boolean).length+' из '+seq.length+'.':'Микрофон выключен. Перейди к следующей ноте.';if(index===seq.length-1&&exercise)completeLesson()}
@@ -342,15 +437,16 @@ async function sing(){
  if(busy){stop();if(!series&&!scan)abandonExercise();$('msg').textContent='Микрофон выключен.';return}
  if(scan&&scan.wins>=2){nextScan();return}
  if(advance){if(index===seq.length-1){index=0;scores=[];advance=false;note=root;syncOct()}else{advance=false;index++;note=root+seq[index];syncOct()}lock(false);paint();tone();return}
- clearTimeout(demo);clearMeter();if(!navigator.mediaDevices?.getUserMedia){free=unison=false;duetUI();$('msg').textContent='Открой эту страницу по HTTPS в Safari или Chrome, чтобы включить микрофон.';return}
+ clearTimeout(demo);clearMeter();if(!navigator.mediaDevices?.getUserMedia){stop();duetUI();$('msg').textContent='Открой эту страницу по HTTPS в Safari или Chrome, чтобы включить микрофон.';return}
  let id=++run;lock(true);$('msg').textContent='Разреши доступ к микрофону.';
- try{await audio();if(run!==id)return;let s=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:false}});if(run!==id){s.getTracks().forEach(t=>t.stop());return}stream=s;await ctx.resume();if(id!==run)return;
+ try{await audio();if(run!==id)return;if(!free)prepareClap();let s=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:false}});if(run!==id){s.getTracks().forEach(t=>t.stop());return}stream=s;await ctx.resume();if(id!==run)return;
  source=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();analyser.fftSize=4096;source.connect(analyser);
  if(unison){
   const track=stream.getAudioTracks()[0];
   track.addEventListener('ended',()=>{if(run===id)leave()},{once:true});
   sustain();$('target').closest('.meter').scrollIntoView({block:'start'})
  }
+ if(warm){stream.getAudioTracks()[0].addEventListener('ended',()=>{if(run===id)leave()},{once:true});await warmRun(id);return}
  if(!free)startExercise();await capture(id);
  }catch(e){if(run===id){stop();$("msg").textContent=e.name==="NotAllowedError"?"Микрофон заблокирован. Разреши его в настройках сайта.":"Микрофон недоступен. Проверь подключение и повтори попытку."}}
 }
@@ -385,7 +481,7 @@ $('duet').onclick=()=>{
 };
 $('free').onclick=()=>{if(busy)return;free=true;sing()};
 async function capture(id){
- if(fast){await play([note],id);if(run!==id)return}
+ let celebrated=false;if(fast||challenge){await play([note],id);if(run!==id)return}
  let buf=new Float32Array(4096),a=[],last=0,good=0,result=null,voiced=0,onset=null,inside=0,outside=0;
  const begin=Math.max(performance.now(),quiet),end=begin+15000;
  function tick(){
@@ -421,7 +517,9 @@ async function capture(id){
      if(!outside)outside=now;
      if(now-outside>=150){good=0;inside=0;outside=0}
     }
-    if(!free&&inZone&&good&&inside>=holds[tolerance]){finish(mid);return}
+    if(free&&!celebrated&&inZone&&good&&inside>=holds[tolerance]){celebrated=true;shower(false);$('win').textContent='В точку!'}
+    if(challenge)info='Удержание '+(inside/1000).toFixed(1)+' / 3 с';
+    if(!free&&inZone&&good&&inside>=(challenge?3000:holds[tolerance])){finish(mid);return}
     $('msg').textContent=(good?'Держи ноту · ':'Подстрой голос · ')+info
    }else if(now-voiced>160){
     a=[];good=0;onset=null;clearMeter();$('msg').textContent='Спой на «а» · '+info
@@ -432,7 +530,7 @@ async function capture(id){
  tick()
 }
 $('solo').onclick=()=>reset(false);$('five').onclick=()=>reset(true);$('reset').onclick=()=>exercise?launch(exercise,root):dailyKey?$('daily').click():reset(true);$('oct').onchange=()=>reset(series);$('listen').onclick=tone;$('sing').onclick=sing;
-$('clear').onclick=()=>{if(confirm('Удалить все результаты на этом устройстве?')){reset(false);historyList=[];course=[];$('scanInfo').textContent='';saveCourse();save();diary()}};
+$('clear').onclick=()=>{if(confirm('Удалить все результаты, опыт и награды в этом браузере?')){game={};writeGame(gameKey,game);$('win').textContent='';reset(false);historyList=[];course=[];$('scanInfo').textContent='';saveCourse();save();diary()}};
 $('demo').onclick=()=>{clearTimeout(demo);let a=[-65,-36,-12,0,45,28,5];function next(){let d=a.shift();show(d,hz(note)*2**(d/1200));$('msg').textContent='Пример движения шкалы. В дневник не записывается.';if(a.length)demo=setTimeout(next,520);else demo=setTimeout(()=>{clearMeter();$('msg').textContent='Пример завершён.'},1400)}next()};
 const dayId=t=>new Date(t).toDateString(),hit=e=>e.passed??(Math.abs(e.d)<=(e.limit||25));
 const plans=[
@@ -461,7 +559,69 @@ function single(m){if(busy)return;reset(false);note=Math.max(36,Math.min(84,m));
 $('daily').onclick=()=>{if(busy)return;let r=base();reset(true);root=note=r;seq=planNow()[1];dailyKey=dayId(Date.now());syncOct();openStudio()};
 $('up').onclick=()=>single(note+1);$('down').onclick=()=>single(note-1);
 $('repeat').onclick=()=>single(historyList[0]?.n??note);
-function dashboard(){
+
+const gameKey='rostov.voice.xp.1';
+function readGame(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
+function writeGame(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+let game=readGame(gameKey),challenge=false,clapSource=null,clapBuffer=null,fxId=0;
+const settings=readGame(gameKey+'.effects');
+function muteClap(){fxId++;if(clapSource){try{clapSource.stop()}catch{}clapSource=null}}
+function prepareClap(){
+ if(!clapBuffer&&$('claps').checked&&ctx?.decodeAudioData){
+ const bytes=Uint8Array.from(atob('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'),v=>v.charCodeAt(0));
+ clapBuffer=ctx.decodeAudioData(bytes.buffer).catch(()=>null)}
+}
+async function applaud(){
+ if(busy||stream||!$('claps').checked||document.hidden)return;
+ muteClap();const ticket=fxId;
+ try{prepareClap();const clip=await clapBuffer;
+ if(ticket!==fxId||busy||stream||document.hidden)return;
+ if(!clip)throw Error();
+ const node=ctx.createBufferSource(),gain=ctx.createGain();node.buffer=clip;gain.gain.value=.45;
+ node.connect(gain);gain.connect(ctx.destination);clapSource=node;node.start()
+ }catch{$('fxNote').textContent='Аплодисменты недоступны в этом браузере.'}
+}
+function shower(big){
+ if(!$('rain').checked||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+ document.querySelector('#shower')?.remove();
+ const layer=document.createElement('div');layer.id='shower';layer.setAttribute('aria-hidden','true');
+ for(let i=0;i<(big?65:24);i++){
+ const bit=document.createElement('i');bit.style.left=Math.random()*100+'%';bit.style.setProperty('--x',(Math.random()-.5)*140+'px');
+ bit.style.background=['#ffc084','#8beacf','#ec86a7','#ffdf61','#99bfff'][i%5];
+ bit.style.animationDelay=Math.random()*.23+'s';layer.append(bit)}
+ document.body.append(layer);setTimeout(()=>layer.remove(),1600)
+}
+for(const k of ['claps','rain']){
+ $(k).checked=settings[k]!==false;
+ $(k).onchange=()=>{settings[k]=$(k).checked;writeGame(gameKey+'.effects',settings);
+ if(!settings[k]){if(k==='claps')muteClap();else document.querySelector('#shower')?.remove()}}
+}
+$('fxTest').onclick=async()=>{if(busy)return;shower(true);if($('claps').checked){await audio();applaud()}};
+$('holdGoal').onclick=()=>{if(busy)return;const chosen=note;reset(false);note=chosen;syncOct();paint();challenge=true;$('studio').scrollIntoView({block:'start'});sing()};
+function todayGame(){
+ const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
+ if(game.day!==day)Object.assign(game,{day,tries:0,row:0,best:0,held:false});
+ game.xp=game.xp||0;
+}
+function scoreGame(pass){
+ todayGame();const g=game;g.tries++;g.row=pass?g.row+1:0;
+ const bonus=(g.tries===5?20:0)+(g.row===3&&g.best<3?30:0)+(pass&&challenge&&!g.held?50:0);
+ g.best=Math.max(g.best,g.row);if(pass&&challenge)g.held=true;
+ const points=bonus+(pass?5:0);g.xp+=points;writeGame(gameKey,g);
+ $('win').textContent=points?(pass?'В точку! ':'')+'+'+points+' XP'+(bonus?' · Задание дня выполнено!':''):'';
+ if(pass)shower(bonus>0);
+}
+function displayGame(){
+ todayGame();const g=game;
+ $('xp').textContent='Уровень '+(1+Math.floor(g.xp/100))+' · '+g.xp+' XP';
+ $('xpBar').value=g.xp%100;
+ $('tasks').replaceChildren();
+ for(const [label,n,max,value] of [['Сделай 5 попыток',g.tries,5,20],['Попади 3 раза подряд',g.best,3,30],['Удержи ноту в испытании',+g.held,1,50]]){
+ const row=document.createElement('div'),b=document.createElement('b');
+ b.textContent=(n>=max?'✓':n+'/'+max)+' · +'+value+' XP';row.append(label,b);$('tasks').append(row)}
+ $('gameBadges').textContent=[g.tries>=5?'Разминка ✓':'',g.best>=3?'Три подряд ✓':'',g.held?'Стойкая нота ✓':''].filter(Boolean).join('  ·  ')
+}
+function dashboard(){displayGame();
  updatePlan();
  const days=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()+i-6);return d});
  const chart=$('chart');chart.replaceChildren();let total=0,ok=0,active=0;
