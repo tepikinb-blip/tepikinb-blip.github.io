@@ -177,7 +177,7 @@ async function play(notes,autoId){
  let multi=notes.length>1,dt=multi?.75:1.3,baseTime=ctx.currentTime;
  quiet=performance.now()+notes.length*dt*1000+160;
  notes.forEach((m,i)=>{let t=baseTime+i*dt;
- for(let k=1;k<=4;k++){let o=ctx.createOscillator(),g=ctx.createGain();osc.push(o);o.frequency.value=hz(m)*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.17/k**2,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dt-.08);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dt)}})
+ for(let k=1;k<=4;k++){let o=ctx.createOscillator(),g=ctx.createGain();osc.push(o);o.frequency.value=hz(m)*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.48/k**2,t+.012);g.gain.linearRampToValueAtTime(.36/k**2,t+.18);g.gain.exponentialRampToValueAtTime(.0001,t+dt-.08);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dt)}})
  if(autoId){$('msg').textContent='Слушай ноту…';return} $('msg').textContent=multi?'Прослушай всю фразу. Затем включи микрофон и спой первую ноту.':'Дождись тишины, включи микрофон и спой на «а».'
  }catch{if(autoId){if(autoId!==run)return;stop()}$('msg').textContent='Проверь, включён ли звук в браузере.'}
 }
