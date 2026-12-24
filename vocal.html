@@ -43,14 +43,30 @@
 .stats strong{display:block;font-size:clamp(21px,4vw,36px);letter-spacing:-.04em}
 #steps button,#phrase{font-size:14px;margin:4px 2px;padding:9px}
 @media(max-width:420px){.stats div{padding:7px;font-size:11px;overflow-wrap:anywhere}#pattern{font-size:16px}}
+</style><style>
+#tryVoice{display:block;width:100%;margin:0 0 6px;min-height:50px}#hintVoice{display:block;margin-bottom:14px}
+#dock{display:none}
+#studio.running #tryVoice,#studio.running #hintVoice,#studio.running .keys,#studio.running .tabs,#studio.running .row,#studio.running #listen,#studio.running #reset{display:none}
+#studio.running #msg{color:#a6e9d7;font-weight:700}
+@media(max-width:760px){
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+html{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+#dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;background:#101f2c;border-top:1px solid #ffffff30;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+#dock a{display:grid;place-items:center;align-content:center;gap:3px;min-height:58px;font-size:clamp(10px,2.95vw,13px);text-decoration:none;color:#dae4ee}
+#dock svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#dock a[aria-current]{color:#ffbc83;background:#ffbc8310;box-shadow:inset 0 2px}
+.quick{flex-wrap:nowrap;overflow-x:auto}.quick a{flex:none}
+#tryVoice{font-size:clamp(14px,4vw,17px)}
+#studio{scroll-margin-top:6px}
+}
 </style></head><body>
 <header><a href="./"><strong><i>♫</i> Музыка Ростова</strong></a><a href="shkoly-vokala.html">Школы вокала ↗</a></header><aside hidden id="music-analytics-notice" aria-label="Статистика тренажёра" style="margin:12px auto;width:min(92%,1050px);box-sizing:border-box;padding:14px;background:#182330;border:1px solid #977454;border-radius:12px;font-size:14px;line-height:1.45">
 С твоего согласия Яндекс Метрика учитывает посещения, начало и завершение упражнений (cookie и данные браузера). Голос, ноты, оценки и дневник в Метрику не передаются. Можно заниматься без аналитики. <a href="https://yandex.ru/legal/confidential/">Политика Яндекса</a>
 <p hidden id="site-block">Аналитика отключена для всего сайта. Изменить это можно внизу <a href="./">главной страницы</a>.</p>
 <div class="row" style="margin-top:10px"><button type="button" id="music-analytics-yes">Разрешить аналитику</button><button type="button" id="music-analytics-no">Отказаться</button></div></aside>
 <main><h1>Попробуй свой голос</h1><p>Выбери удобную ноту. Послушай её до конца и спой на «а» в течение секунды.</p>
-<nav class="quick"><a href="#cabinet">Мой кабинет ↓</a><a href="#practice" id="shortcut">Упражнение дня</a><a href="#marathon">Марафон</a><a href="#ear">Слух</a><a href="#passport">Паспорт</a><a href="#bounds">Диапазон</a></nav>
-<div class="grid"><section class="box" id="studio"><div class="tabs"><button id="solo" aria-pressed="true">Одна нота</button><button id="five" aria-pressed="false">Пять нот</button></div>
+<nav id="dock" aria-label="Разделы тренажёра"><a href="#studio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>Тренировка</a><a href="#ear"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v7H3zM21 13h-4v7h4z"/></svg>Слух</a><a href="#cabinet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20v-6M12 20V4M20 20V9"/></svg>Прогресс</a><a href="./#listen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18V6l11-3v12M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg>Музыка</a><a href="./"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 18V9h14v9M3 9l9-6 9 6M10 12v6M14 12v6"/></svg>Ростов</a></nav><nav class="quick"><a href="#cabinet">Мой кабинет ↓</a><a href="#practice" id="shortcut">Упражнение дня</a><a href="#marathon">Марафон</a><a href="#ear">Слух</a><a href="#passport">Паспорт</a><a href="#bounds">Диапазон</a></nav>
+<div class="grid"><section class="box" id="studio"><button class="primary" id="tryVoice">Попробовать за 30 секунд</button><small id="hintVoice">5 нот подряд с микрофоном. Слушай, затем пой на «а». Следующая нота прозвучит сама.</small><div class="tabs"><button id="solo" aria-pressed="true">Одна нота</button><button id="five" aria-pressed="false">Пять нот</button></div>
 <div class="row"><label for="oct">Октава</label><div style="position:relative"><span id="olabel" style="display:block;padding:9px 14px;border:1px solid #ffffff44;border-radius:12px" aria-hidden="true"></span><select style="position:absolute;inset:0;width:100%;min-width:0;height:100%;opacity:0" id="oct"><option value="36">Большая · C2</option><option value="48" selected>Малая · C3</option><option value="60">Первая · C4</option><option value="72">Вторая · C5</option></select></div></div>
 <div id="series" hidden></div><button id="phrase" hidden>▶ Вся фраза</button><div id="steps" hidden><p id="direction"></p><button id="higher">Перейти вверх</button><button id="endScan">Завершить проверку</button></div><div class="keys" id="keys"></div>
 <div class="meter"><small>Нота для повтора</small><div class="note" id="target"></div><small id="freq"></small><div class="scale"><span id="pin" hidden></span></div><div class="labels"><span>−100 · ниже</span><span>точно</span><span>выше · +100</span></div><div id="feedback">Жду твою ноту</div><small id="heard">Допуск ±25 центов</small></div>
@@ -155,15 +171,15 @@ const courseKey='rostov.voice.marathon.v1';
 try{course=JSON.parse(localStorage.getItem(courseKey)||'[]').filter(x=>typeof x?.date==='string'&&Number.isInteger(x.hits)&&Number.isInteger(x.size)).slice(0,30)}catch{canStore=false}
 function saveCourse(){try{localStorage.setItem(courseKey,JSON.stringify(course))}catch{canStore=false}}
 function stopSound(){soundId++;for(const o of osc)try{o.stop()}catch{}osc=[];quiet=0}
-async function play(notes){
- if(busy)return;clearTimeout(demo);stopSound();let token=soundId;
- try{await audio();if(token!==soundId||busy)return;
+async function play(notes,autoId){
+ if(busy&&autoId!==run)return;clearTimeout(demo);stopSound();let token=soundId;
+ try{await audio();if(token!==soundId||(busy&&autoId!==run))return;
  let multi=notes.length>1,dt=multi?.75:1.3,baseTime=ctx.currentTime;
  quiet=performance.now()+notes.length*dt*1000+160;
  notes.forEach((m,i)=>{let t=baseTime+i*dt;
  for(let k=1;k<=4;k++){let o=ctx.createOscillator(),g=ctx.createGain();osc.push(o);o.frequency.value=hz(m)*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.17/k**2,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dt-.08);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dt)}})
- $('msg').textContent=multi?'Прослушай всю фразу. Затем включи микрофон и спой первую ноту.':'Дождись тишины, включи микрофон и спой на «а».'
- }catch{$('msg').textContent='Проверь, включён ли звук в браузере.'}
+ if(autoId){$('msg').textContent='Слушай ноту…';return} $('msg').textContent=multi?'Прослушай всю фразу. Затем включи микрофон и спой первую ноту.':'Дождись тишины, включи микрофон и спой на «а».'
+ }catch{if(autoId){if(autoId!==run)return;stop()}$('msg').textContent='Проверь, включён ли звук в браузере.'}
 }
 function tone(){return play([note])}
 const library=[
@@ -243,12 +259,26 @@ function passport(total,ok,learned){
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('card').value);$('notice').textContent='Скопировано. Вставь текст в сообщение.'}catch{$('card').focus();$('card').select();$('notice').textContent='Выбери «Скопировать» в меню выделенного текста.'}};
 $('share').onclick=async()=>{try{await navigator.share({text:$('card').value});$('notice').textContent='Меню закрыто.'}catch(e){$('notice').textContent=e.name==='AbortError'?'Отправка отменена.':'Скопируй текст и вставь в сообщение.'}};
 
-function lock(on){busy=on;for(let el of document.querySelectorAll('#keys button,#listen,#oct,#solo,#five,#reset,#demo,#clear,#cabinet button,#pattern,#steps button,#phrase'))el.disabled=on||((series||scan)&&el.parentElement===$('keys')&&el.getAttribute('aria-pressed')!=='true');$('oct').disabled=on||!!(exercise||scan);$('sing').textContent=on?'Остановить':'Включить микрофон'}
-function stop(){run++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(source)source.disconnect();source=null;lock(false);$('down').disabled=note<=36;$('up').disabled=note>=84}
+let fast=false;
+$('tryVoice').onclick=()=>{
+ if(busy||!navigator.mediaDevices?.getUserMedia){if(!busy)$('hintVoice').textContent='Для микрофона открой страницу в Safari или Chrome по HTTPS.';return}
+ let first=Math.min(80,series?root:note);
+ reset(true);root=note=first;syncOct();paint();fast=true;
+ $('studio').classList.add('running');$('studio').scrollIntoView({block:'start'});sing()
+};
+document.querySelectorAll('#dock a').forEach(a=>a.addEventListener('click',()=>{if(busy)leave()}));
+function highlight(){
+ let hash=location.hash;
+ for(let a of document.querySelectorAll('#dock a')){if(a.hash===(['#ear','#cabinet'].includes(hash)?hash:'#studio')&&a.pathname===location.pathname)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+}
+window.addEventListener('hashchange',highlight);highlight();
+function lock(on){$("tryVoice").disabled=on;busy=on;for(let el of document.querySelectorAll('#keys button,#listen,#oct,#solo,#five,#reset,#demo,#clear,#cabinet button,#pattern,#steps button,#phrase'))el.disabled=on||((series||scan)&&el.parentElement===$('keys')&&el.getAttribute('aria-pressed')!=='true');$('oct').disabled=on||!!(exercise||scan);$('sing').textContent=on?'Остановить':'Включить микрофон'}
+function stop(){run++;if(fast){fast=false;stopSound();$("studio").classList.remove("running");abandonExercise();requestAnimationFrame(()=>{if(!busy)$("msg").scrollIntoView({block:"center"})});}if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(source)source.disconnect();source=null;lock(false);$('down').disabled=note<=36;$('up').disabled=note>=84}
 function reset(v){abandonExercise();stopSound();exercise=null;scan=null;seq=normal;dailyKey='';root=+$('oct').value;lock(false);series=v;index=0;scores=[];advance=false;note=+$('oct').value+(v?0:7);paint();$('msg').textContent='Нажми «Слушать», потом включи микрофон.'}
 function finish(d){
- stop();d=Math.round(d);show(d,hz(note)*2**(d/1200));historyList.unshift({at:Date.now(),n:note,d,...(dailyKey?{day:dailyKey,step:index}:{})});historyList=historyList.slice(0,100);save();diary();
+ let auto=fast;if(!auto)stop();d=Math.round(d);show(d,hz(note)*2**(d/1200));historyList.unshift({at:Date.now(),n:note,d,...(dailyKey?{day:dailyKey,step:index}:{})});historyList=historyList.slice(0,100);save();diary();
  $('msg').textContent='Микрофон выключен. Повтори попытку или выбери другую ноту.';
+ if(auto){scores.push(d);if(index===seq.length-1){endExercise();stop();advance=true;$('sing').textContent='Ещё серия';$('msg').textContent='Готово! Попаданий — '+scores.filter(x=>Math.abs(x)<=25).length+' из 5. Микрофон выключен.';return}let token=run;$('msg').textContent='Дальше '+nameOf(root+seq[index+1]);setTimeout(()=>{if(run===token){note=root+seq[++index];syncOct();paint();lock(true);capture(token)}},900);return}
  if(scan){scanAttempt=true;scanResult(d);return}
  if(!series||index===seq.length-1)endExercise();
  if(series){scores.push(d);advance=true;$('sing').textContent=index===seq.length-1?'Ещё серия':'Следующая нота';$('msg').textContent=index===seq.length-1?'Серия завершена. Попаданий — '+scores.filter(x=>Math.abs(x)<=25).length+' из '+seq.length+'.':'Микрофон выключен. Перейди к следующей ноте.';if(index===seq.length-1&&exercise)completeLesson()}
@@ -260,15 +290,17 @@ async function sing(){
  clearTimeout(demo);clearMeter();if(!navigator.mediaDevices?.getUserMedia){$('msg').textContent='Открой эту страницу по HTTPS в Safari или Chrome, чтобы включить микрофон.';return}
  let id=++run;lock(true);$('msg').textContent='Разреши доступ к микрофону.';
  try{await audio();if(run!==id)return;let s=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:false}});if(run!==id){s.getTracks().forEach(t=>t.stop());return}stream=s;await ctx.resume();if(id!==run)return;
- source=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();analyser.fftSize=4096;source.connect(analyser);startExercise();let buf=new Float32Array(4096),samples=[],start=performance.now(),last=0;
+ source=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();analyser.fftSize=4096;source.connect(analyser);startExercise();await capture(id);
+ }catch(e){if(run===id){stop();$("msg").textContent=e.name==="NotAllowedError"?"Микрофон заблокирован. Разреши его в настройках сайта.":"Микрофон недоступен. Проверь подключение и повтори попытку."}}
+}
+async function capture(id){if(fast){await play([note],id);if(run!==id)return}let buf=new Float32Array(4096),samples=[],start=performance.now(),last=0;
  function tick(){
- if(id!==run)return;let now=performance.now();if(now-start>12000){stop();if(!series&&!scan)abandonExercise();$('msg').textContent='Устойчивую ноту не уловил. Попробуй ещё раз в тишине.';return}
+ if(id!==run)return;let now=performance.now();if(fast?now>quiet+3500:now-start>12000){stop();if(!series&&!scan)abandonExercise();$('msg').textContent='Устойчивую ноту не уловил. Попробуй ещё раз в тишине.';return}
  if(now<quiet){$('msg').textContent='Дождись окончания ноты…'}else if(now-last>47){last=now;analyser.getFloatTimeDomainData(buf);let f=pitch(buf,ctx.sampleRate);
  if(f){let d=1200*Math.log2(f/hz(note));show(d,f);if(samples.length&&Math.abs(d-samples[samples.length-1])>70)samples=[];samples.push(d);$('msg').textContent='Держи ноту…';if(samples.length>=14){finish(samples.sort((a,b)=>a-b)[7]);return}}
  else{samples=[];$('msg').textContent='Микрофон включён. Спой ровно на «а».'}}
  requestAnimationFrame(tick)}
  tick()
- }catch(e){if(run===id){stop();$('msg').textContent=e.name==='NotAllowedError'?'Микрофон заблокирован. Разреши его в настройках сайта.':'Микрофон недоступен. Проверь подключение и повтори попытку.'}}
 }
 $('solo').onclick=()=>reset(false);$('five').onclick=()=>reset(true);$('reset').onclick=()=>exercise?launch(exercise,root):dailyKey?$('daily').click():reset(true);$('oct').onchange=()=>reset(series);$('listen').onclick=tone;$('sing').onclick=sing;
 $('clear').onclick=()=>{if(confirm('Удалить все результаты на этом устройстве?')){reset(false);historyList=[];course=[];$('scanInfo').textContent='';saveCourse();save();diary()}};
